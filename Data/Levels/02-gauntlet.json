@@ -1,0 +1,172 @@
+{
+  "Name": "The Gauntlet",
+  "Order": 2,
+  "BonusShards": 0,
+  "BonusCores": 0,
+  "ArenaRadius": 1040,
+  "Obstacles": [
+    {
+      "X": -150,
+      "Y": -420,
+      "Size": 55,
+      "Shape": "square"
+    },
+    {
+      "X": 150,
+      "Y": -420,
+      "Size": 55,
+      "Shape": "square"
+    },
+    {
+      "X": -150,
+      "Y": -280,
+      "Size": 55,
+      "Shape": "square"
+    },
+    {
+      "X": 150,
+      "Y": -280,
+      "Size": 55,
+      "Shape": "square"
+    },
+    {
+      "X": -150,
+      "Y": -140,
+      "Size": 55,
+      "Shape": "square"
+    },
+    {
+      "X": 150,
+      "Y": -140,
+      "Size": 55,
+      "Shape": "square"
+    }
+  ],
+  "Polygons": [
+    {
+      "Points": [
+        {
+          "X": -140,
+          "Y": 330
+        },
+        {
+          "X": 0,
+          "Y": 230
+        },
+        {
+          "X": 140,
+          "Y": 330
+        },
+        {
+          "X": 140,
+          "Y": 400
+        },
+        {
+          "X": 0,
+          "Y": 300
+        },
+        {
+          "X": -140,
+          "Y": 400
+        }
+      ]
+    }
+  ],
+  "Spawn": null,
+  "Waves": [
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.9,
+          "Directions": [
+            0
+          ],
+          "Spread": 40,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 4,
+          "SpawnRate": 0.8,
+          "Directions": [
+            0
+          ],
+          "Spread": 45,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 7
+            },
+            {
+              "Type": "runner",
+              "Count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 4,
+          "SpawnRate": 0.6,
+          "Directions": [
+            0,
+            180
+          ],
+          "Spread": 45,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 10
+            },
+            {
+              "Type": "runner",
+              "Count": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 5,
+          "SpawnRate": 0.5,
+          "Directions": [
+            0,
+            180
+          ],
+          "Spread": 50,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 12
+            },
+            {
+              "Type": "runner",
+              "Count": 6
+            },
+            {
+              "Type": "brute",
+              "Count": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

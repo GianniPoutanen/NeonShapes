@@ -1,0 +1,30 @@
+{
+  "Name": "Custom 1",
+  "Order": 0,
+  "BonusShards": 0,
+  "BonusCores": 0,
+  "HideBossBars": false,
+  "ArenaRadius": 1040,
+  "Obstacles": [],
+  "Polygons": [],
+  "Spawn": null,
+  "Waves": [
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 2,
+          "SpawnRate": 0.05,
+          "Directions": [],
+          "Spread": 60,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 173
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1041 @@
+[
+  {
+    "Id": "dmg1",
+    "Name": "Sharper Bolts",
+    "Desc": "\u002B0.5 damage",
+    "Rarity": "common",
+    "Enabled": false,
+    "OneTime": false,
+    "Effects": {
+      "damage": 0.5
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "rate1",
+    "Name": "Rapid Fire",
+    "Desc": "\u002B25% fire rate",
+    "Rarity": "common",
+    "Enabled": false,
+    "OneTime": false,
+    "Effects": {
+      "fireRateMult": 0.25
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "speed1",
+    "Name": "Swift Circle",
+    "Desc": "\u002B10% move speed",
+    "Rarity": "common",
+    "Enabled": false,
+    "OneTime": false,
+    "Effects": {
+      "moveSpeedMult": 0.1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "hp1",
+    "Name": "Vitality",
+    "Desc": "\u002B5 max hp",
+    "Rarity": "common",
+    "Enabled": false,
+    "OneTime": false,
+    "Effects": {
+      "maxHp": 5
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "velocity1",
+    "Name": "Hot Rounds",
+    "Desc": "\u002B20% bullet speed",
+    "Rarity": "common",
+    "Enabled": false,
+    "OneTime": false,
+    "Effects": {
+      "bulletSpeedMult": 0.2
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "acc1",
+    "Name": "Stabilizers",
+    "Desc": "-15% bullet spread",
+    "Rarity": "common",
+    "Enabled": false,
+    "OneTime": true,
+    "Effects": {
+      "accuracy": 0.15
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "acc2",
+    "Name": "Gyro Core",
+    "Desc": "-40% bullet spread",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "accuracy": 0.4
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "dmg2",
+    "Name": "Power Bolts",
+    "Desc": "\u002B1.25 damage",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "damage": 1.25
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "rate2",
+    "Name": "Overdrive",
+    "Desc": "\u002B50% fire rate",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "fireRateMult": 0.5
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "regen1",
+    "Name": "Regeneration",
+    "Desc": "\u002B1 hp per second",
+    "Rarity": "rare",
+    "Enabled": false,
+    "OneTime": false,
+    "Effects": {
+      "regen": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "pierce1",
+    "Name": "Piercing Bolts",
+    "Desc": "\u002B1 pierce",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "pierce": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "bigbore1",
+    "Name": "Big Bore",
+    "Desc": "\u002B40% bullet size",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "bulletSizeMult": 0.4
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "twin1",
+    "Name": "Twin Cannon",
+    "Desc": "\u002B1 bolt per shot",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "bulletCount": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "dmg3",
+    "Name": "Devastator",
+    "Desc": "\u002B3 damage",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "damage": 3
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "lgd1",
+    "Name": "Overcharge",
+    "Desc": "\u002B5 damage",
+    "Rarity": "legendary",
+    "Enabled": false,
+    "OneTime": false,
+    "Effects": {
+      "damage": 5
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "lgd2",
+    "Name": "Bullet Storm",
+    "Desc": "\u002B150% fire rate",
+    "Rarity": "legendary",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "fireRateMult": 1.5
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "lgd3",
+    "Name": "Juggernaut",
+    "Desc": "\u002B50 max hp, \u002B2 hp per sec",
+    "Rarity": "legendary",
+    "Enabled": false,
+    "OneTime": false,
+    "Effects": {
+      "maxHp": 50,
+      "regen": 2
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "lgd4",
+    "Name": "Scattergun",
+    "Desc": "shots fire a wide 5-bolt fan",
+    "Rarity": "legendary",
+    "Enabled": true,
+    "OneTime": true,
+    "Effects": {
+      "scatter": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "lgd5",
+    "Name": "Rear Guard",
+    "Desc": "also fires a bolt backwards",
+    "Rarity": "legendary",
+    "Enabled": false,
+    "OneTime": true,
+    "Effects": {
+      "backfire": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "lgd6",
+    "Name": "Ricochet Rounds",
+    "Desc": "bolts bounce to another enemy",
+    "Rarity": "legendary",
+    "Enabled": true,
+    "OneTime": true,
+    "Effects": {
+      "ricochet": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "lgd7",
+    "Name": "Seeker Rounds",
+    "Desc": "bolts home onto enemies",
+    "Rarity": "legendary",
+    "Enabled": true,
+    "OneTime": true,
+    "Effects": {
+      "homing": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "lgd8",
+    "Name": "Explosive Rounds",
+    "Desc": "bolts explode on impact",
+    "Rarity": "legendary",
+    "Enabled": true,
+    "OneTime": true,
+    "Effects": {
+      "explosive": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "weapon_cannon",
+    "Name": "Cannon",
+    "Desc": "huge slow shells that pierce ranks and shields",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "weaponCannon": 1
+    },
+    "Tower": null,
+    "UnlockKey": "loadout",
+    "Pool": "start",
+    "RequiresPerk": null
+  },
+  {
+    "Id": "weapon_laser",
+    "Name": "Beam Laser",
+    "Desc": "a continuous piercing beam of damage",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "weaponLaser": 1
+    },
+    "Tower": null,
+    "UnlockKey": "loadout",
+    "Pool": "start",
+    "RequiresPerk": null
+  },
+  {
+    "Id": "weapon_grenade",
+    "Name": "Grenade Launcher",
+    "Desc": "lobbed shells that detonate at the cursor",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "weaponGrenade": 1
+    },
+    "Tower": null,
+    "UnlockKey": "loadout",
+    "Pool": "start",
+    "RequiresPerk": null
+  },
+  {
+    "Id": "weapon_melee",
+    "Name": "Arc Blade",
+    "Desc": "sweeping close strikes with heavy knockback",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "weaponMelee": 1
+    },
+    "Tower": null,
+    "UnlockKey": "loadout",
+    "Pool": "start",
+    "RequiresPerk": null
+  },
+  {
+    "Id": "weapon_smg",
+    "Name": "Shredder",
+    "Desc": "a howling torrent of weak bolts in a wide spray",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "weaponSmg": 1
+    },
+    "Tower": null,
+    "UnlockKey": "loadout",
+    "Pool": "start",
+    "RequiresPerk": null
+  },
+  {
+    "Id": "smgsyn1",
+    "Name": "Gyro Stabilizer",
+    "Desc": "\u002B40% accuracy, tightens the spray",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "accuracy": 0.4
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": "weaponSmg"
+  },
+  {
+    "Id": "smgsyn2",
+    "Name": "Overheated Belt",
+    "Desc": "\u002B50% fire rate",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "fireRateMult": 0.5
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": "weaponSmg"
+  },
+  {
+    "Id": "cnsyn1",
+    "Name": "Siege Payload",
+    "Desc": "\u002B2 damage",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "damage": 2
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": "weaponCannon"
+  },
+  {
+    "Id": "cnsyn2",
+    "Name": "Colossal Shells",
+    "Desc": "\u002B2 damage, \u002B50% bullet size",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "damage": 2,
+      "bulletSizeMult": 0.5
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": "weaponCannon"
+  },
+  {
+    "Id": "lzsyn1",
+    "Name": "Focusing Array",
+    "Desc": "\u002B1.5 damage",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "damage": 1.5
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": "weaponLaser"
+  },
+  {
+    "Id": "lzsyn2",
+    "Name": "Split Prism",
+    "Desc": "\u002B1 beam",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "bulletCount": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": "weaponLaser"
+  },
+  {
+    "Id": "grsyn1",
+    "Name": "Bigger Booms",
+    "Desc": "\u002B45px blast radius",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "grenadeRadius": 45
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": "weaponGrenade"
+  },
+  {
+    "Id": "grsyn2",
+    "Name": "Thermobarics",
+    "Desc": "\u002B2.5 damage",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "damage": 2.5
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": "weaponGrenade"
+  },
+  {
+    "Id": "mlsyn1",
+    "Name": "Extended Edge",
+    "Desc": "\u002B35px swing reach",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "meleeRange": 35
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": "weaponMelee"
+  },
+  {
+    "Id": "mlsyn2",
+    "Name": "Berserker Rhythm",
+    "Desc": "\u002B40% swing speed",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "fireRateMult": 0.4
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": "weaponMelee"
+  },
+  {
+    "Id": "twr1",
+    "Name": "Gun Oil",
+    "Desc": "all turrets \u002B15% fire rate",
+    "Rarity": "common",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "mgRateMult": 0.15,
+      "cannonRateMult": 0.15,
+      "teslaRateMult": 0.15,
+      "repulsorRateMult": 0.15
+    },
+    "Tower": null,
+    "UnlockKey": "unlockTowerCards",
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "twr2",
+    "Name": "Hardened Ammo",
+    "Desc": "\u002B0.5 turret, \u002B1 cannon, \u002B0.5 tesla damage",
+    "Rarity": "common",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "mgDamage": 0.5,
+      "cannonDamage": 1,
+      "teslaDamage": 0.5
+    },
+    "Tower": null,
+    "UnlockKey": "unlockTowerCards",
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "twr3",
+    "Name": "Range Optics",
+    "Desc": "all towers \u002B10% range",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "mgRangeMult": 0.1,
+      "cannonRangeMult": 0.1,
+      "teslaRangeMult": 0.1,
+      "stasisRangeMult": 0.1,
+      "pylonRangeMult": 0.1,
+      "flameRangeMult": 0.1,
+      "siphonRangeMult": 0.1
+    },
+    "Tower": null,
+    "UnlockKey": "unlockTowerCards",
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "twr4",
+    "Name": "Wide Bracket",
+    "Desc": "\u002B15 deg turret and flame arcs, \u002B10 cannon",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "mgArc": 15,
+      "flameArc": 15,
+      "cannonArc": 10
+    },
+    "Tower": null,
+    "UnlockKey": "unlockTowerCards",
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "twr5",
+    "Name": "Accelerant",
+    "Desc": "\u002B0.5 burn damage, \u002B1s burn",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "flameDamage": 0.5,
+      "flameDuration": 1
+    },
+    "Tower": null,
+    "UnlockKey": "unlockTowerCards",
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "twr6",
+    "Name": "Cryo Cells",
+    "Desc": "\u002B10% stasis and pylon slow",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "stasisSlow": 0.1,
+      "pylonSlow": 0.1
+    },
+    "Tower": null,
+    "UnlockKey": "unlockTowerCards",
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "twr7",
+    "Name": "Emergency Deployment",
+    "Desc": "\u002B1 machine gun this run",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "towerMachinegun": 1
+    },
+    "Tower": null,
+    "UnlockKey": "unlockTowerCards",
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "twr8",
+    "Name": "Drill Kit",
+    "Desc": "\u002B1 turret and shell pierce",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "mgPierce": 1,
+      "cannonPierce": 1
+    },
+    "Tower": null,
+    "UnlockKey": "unlockTowerCards",
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "twr9",
+    "Name": "Arc Capacitors",
+    "Desc": "\u002B1 tesla chain jump, \u002B0.5 tesla damage",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "teslaChain": 1,
+      "teslaDamage": 0.5
+    },
+    "Tower": null,
+    "UnlockKey": "unlockTowerCards",
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "twrlgd1",
+    "Name": "Resonance Grid",
+    "Desc": "all towers \u002B10% damage per tower type deployed",
+    "Rarity": "legendary",
+    "Enabled": true,
+    "OneTime": true,
+    "Effects": {
+      "resonance": 0.1
+    },
+    "Tower": null,
+    "UnlockKey": "unlockTowerCards",
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "twrlgd2",
+    "Name": "Flash Ignition",
+    "Desc": "tesla arcs set enemies on fire",
+    "Rarity": "legendary",
+    "Enabled": true,
+    "OneTime": true,
+    "Effects": {
+      "flashIgnition": 1
+    },
+    "Tower": null,
+    "UnlockKey": "unlockTowerCards",
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "twrlgd3",
+    "Name": "Cryo Rounds",
+    "Desc": "turret bullets chill enemies briefly",
+    "Rarity": "legendary",
+    "Enabled": true,
+    "OneTime": true,
+    "Effects": {
+      "cryoRounds": 1
+    },
+    "Tower": null,
+    "UnlockKey": "unlockTowerCards",
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "trade1",
+    "Name": "Glass Bolts",
+    "Desc": "\u002B75% damage, -35% max hp",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "damageMult": 0.75,
+      "maxHpMult": -0.35
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "trade2",
+    "Name": "Hair Trigger",
+    "Desc": "\u002B40% fire rate, \u002B20% bullet spread",
+    "Rarity": "common",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "fireRateMult": 0.4,
+      "accuracy": -0.2
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "trade3",
+    "Name": "Heavy Trigger",
+    "Desc": "\u002B1 damage, -30% fire rate",
+    "Rarity": "common",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "damage": 1,
+      "fireRateMult": -0.3
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "trade4",
+    "Name": "Lead Boots",
+    "Desc": "\u002B35% damage, -40% move speed",
+    "Rarity": "common",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "damageMult": 0.35,
+      "moveSpeedMult": -0.4
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "trade5",
+    "Name": "Featherweight",
+    "Desc": "\u002B25% move speed, -20% max hp",
+    "Rarity": "common",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "moveSpeedMult": 0.25,
+      "maxHpMult": -0.2
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "trade6",
+    "Name": "Close-Quarters Load",
+    "Desc": "\u002B80% damage, -35% bolt range",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "damageMult": 0.8,
+      "bulletRangeMult": -0.35
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "trade7",
+    "Name": "Long Barrel",
+    "Desc": "\u002B30% bolt range, \u002B30% bullet speed, -25% fire rate",
+    "Rarity": "common",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "bulletRangeMult": 0.3,
+      "bulletSpeedMult": 0.3,
+      "fireRateMult": -0.25
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "trade8",
+    "Name": "Buckshot Choke",
+    "Desc": "\u002B2 bolts per shot, -45% bolt range",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "bulletCount": 2,
+      "bulletRangeMult": -0.45
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "trade9",
+    "Name": "Sniper Discipline",
+    "Desc": "\u002B150% damage, -80% bullet spread, -50% fire rate",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "damageMult": 1.5,
+      "accuracy": 0.8,
+      "fireRateMult": -0.5
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "trade10",
+    "Name": "Thick Plating",
+    "Desc": "\u002B30 max hp, -20% move speed",
+    "Rarity": "common",
+    "Enabled": false,
+    "OneTime": false,
+    "Effects": {
+      "maxHp": 30,
+      "moveSpeedMult": -0.2
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "trade11",
+    "Name": "Hollow Frame",
+    "Desc": "\u002B50% fire rate, regen disabled",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "fireRateMult": 0.5,
+      "regen": -999
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "trade12",
+    "Name": "Overcharged Coils",
+    "Desc": "\u002B50% bullet speed, \u002B1 pierce, -25% bullet size",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "bulletSpeedMult": 0.5,
+      "pierce": 1,
+      "bulletSizeMult": -0.25
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "cond1",
+    "Name": "First Strike",
+    "Desc": "\u002B150% dmg to full-hp targets, -15% otherwise",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": true,
+    "Effects": {
+      "firstStrike": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "cond2",
+    "Name": "Executioner\u0027s Round",
+    "Desc": "\u002B250% dmg below 25% hp, -10% otherwise",
+    "Rarity": "epic",
+    "Enabled": true,
+    "OneTime": true,
+    "Effects": {
+      "cullRound": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "cond3",
+    "Name": "Home Turf",
+    "Desc": "\u002B40% dmg near the base, -20% away from it",
+    "Rarity": "common",
+    "Enabled": false,
+    "OneTime": true,
+    "Effects": {
+      "homeTurf": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "cond4",
+    "Name": "Frontier Spirit",
+    "Desc": "\u002B40% dmg away from the base, -20% near it",
+    "Rarity": "common",
+    "Enabled": false,
+    "OneTime": true,
+    "Effects": {
+      "frontier": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "cond5",
+    "Name": "Night Shift",
+    "Desc": "\u002B50% dmg while a boss lives, -10% otherwise",
+    "Rarity": "rare",
+    "Enabled": true,
+    "OneTime": true,
+    "Effects": {
+      "nightShift": 1
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "card1",
+    "Name": "New bullet speed",
+    "Desc": "\u002B20% bullet speed",
+    "Rarity": "common",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "bulletSpeedMult": 0.2
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  }
+]

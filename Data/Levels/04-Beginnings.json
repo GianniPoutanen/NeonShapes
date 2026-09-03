@@ -1,0 +1,298 @@
+{
+  "Name": "Small Beginnings",
+  "Order": 0,
+  "BonusShards": 0,
+  "BonusCores": 0,
+  "HideBossBars": false,
+  "ArenaRadius": 1040,
+  "Obstacles": [
+    {
+      "X": 360,
+      "Y": 160,
+      "Size": 60,
+      "Shape": "circle"
+    },
+    {
+      "X": 360,
+      "Y": -160,
+      "Size": 60,
+      "Shape": "circle"
+    },
+    {
+      "X": 620,
+      "Y": -0,
+      "Size": 60,
+      "Shape": "circle"
+    }
+  ],
+  "Polygons": [
+    {
+      "Points": [
+        {
+          "X": 720,
+          "Y": 740
+        },
+        {
+          "X": -80,
+          "Y": 40
+        },
+        {
+          "X": -80,
+          "Y": -40
+        },
+        {
+          "X": 720,
+          "Y": -740
+        },
+        {
+          "X": 720,
+          "Y": -1560
+        },
+        {
+          "X": 720,
+          "Y": -1700
+        },
+        {
+          "X": -1980,
+          "Y": -1700
+        },
+        {
+          "X": -1980,
+          "Y": 1700
+        },
+        {
+          "X": 720,
+          "Y": 1700
+        }
+      ]
+    },
+    {
+      "Points": [
+        {
+          "X": 720,
+          "Y": -740
+        },
+        {
+          "X": 1980,
+          "Y": -740
+        },
+        {
+          "X": 1980,
+          "Y": -1640
+        },
+        {
+          "X": 720,
+          "Y": -1700
+        }
+      ]
+    },
+    {
+      "Points": [
+        {
+          "X": 720,
+          "Y": 740
+        },
+        {
+          "X": 1980,
+          "Y": 740
+        },
+        {
+          "X": 1980,
+          "Y": 1700
+        },
+        {
+          "X": 720,
+          "Y": 1700
+        }
+      ]
+    }
+  ],
+  "Spawn": {
+    "X": 400,
+    "Y": -0
+  },
+  "Waves": [
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 1.4999995,
+          "Directions": [
+            90
+          ],
+          "Spread": 10,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 1,
+          "Directions": [
+            90
+          ],
+          "Spread": 45,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 1,
+          "Directions": [
+            90
+          ],
+          "Spread": 20,
+          "Elite": true,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 1,
+          "Directions": [
+            67.5
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 14
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 1,
+          "Directions": [
+            112.5
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.3,
+          "Directions": [
+            90
+          ],
+          "Spread": 15,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "warden",
+              "Count": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.25,
+          "Directions": [
+            90
+          ],
+          "Spread": 45,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "warden",
+              "Count": 4
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 6,
+          "SpawnRate": 0.25,
+          "Directions": [
+            90
+          ],
+          "Spread": 45,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 6,
+          "SpawnRate": 0.25,
+          "Directions": [
+            90
+          ],
+          "Spread": 45,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 3.0000002,
+          "Directions": [
+            90
+          ],
+          "Spread": 0,
+          "Elite": true,
+          "Enemies": [
+            {
+              "Type": "brute",
+              "Count": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,512 @@
+{
+  "Name": "Bunkers",
+  "Order": 1,
+  "BonusShards": 0,
+  "BonusCores": 0,
+  "ArenaRadius": 1360,
+  "Obstacles": [
+    {
+      "X": 980,
+      "Y": -0,
+      "Size": 75,
+      "Shape": "hexagon"
+    },
+    {
+      "X": -980,
+      "Y": -0,
+      "Size": 75,
+      "Shape": "hexagon"
+    },
+    {
+      "X": 900,
+      "Y": -0,
+      "Size": 75,
+      "Shape": "hexagon"
+    },
+    {
+      "X": -900,
+      "Y": -0,
+      "Size": 75,
+      "Shape": "hexagon"
+    },
+    {
+      "X": 720,
+      "Y": -280,
+      "Size": 75,
+      "Shape": "hexagon"
+    },
+    {
+      "X": -720,
+      "Y": -280,
+      "Size": 75,
+      "Shape": "hexagon"
+    },
+    {
+      "X": 720,
+      "Y": 280,
+      "Size": 75,
+      "Shape": "hexagon"
+    },
+    {
+      "X": -720,
+      "Y": 280,
+      "Size": 75,
+      "Shape": "hexagon"
+    },
+    {
+      "X": -520,
+      "Y": -180,
+      "Size": 25,
+      "Shape": "hexagon"
+    },
+    {
+      "X": 520,
+      "Y": -180,
+      "Size": 25,
+      "Shape": "hexagon"
+    },
+    {
+      "X": -520,
+      "Y": 180,
+      "Size": 25,
+      "Shape": "hexagon"
+    },
+    {
+      "X": 520,
+      "Y": 180,
+      "Size": 25,
+      "Shape": "hexagon"
+    },
+    {
+      "X": -380,
+      "Y": -80,
+      "Size": 25,
+      "Shape": "hexagon"
+    },
+    {
+      "X": 380,
+      "Y": -80,
+      "Size": 25,
+      "Shape": "hexagon"
+    },
+    {
+      "X": -380,
+      "Y": 80,
+      "Size": 25,
+      "Shape": "hexagon"
+    },
+    {
+      "X": 380,
+      "Y": 80,
+      "Size": 25,
+      "Shape": "hexagon"
+    },
+    {
+      "X": 520,
+      "Y": -320,
+      "Size": 15,
+      "Shape": "square"
+    }
+  ],
+  "Polygons": [
+    {
+      "Points": [
+        {
+          "X": -80,
+          "Y": -120
+        },
+        {
+          "X": 80,
+          "Y": -120
+        },
+        {
+          "X": 80,
+          "Y": -280
+        },
+        {
+          "X": 2300,
+          "Y": -280
+        },
+        {
+          "X": 2240,
+          "Y": -2020
+        },
+        {
+          "X": -2300,
+          "Y": -1900
+        },
+        {
+          "X": -2300,
+          "Y": -280
+        },
+        {
+          "X": -80,
+          "Y": -280
+        }
+      ]
+    },
+    {
+      "Points": [
+        {
+          "X": -80,
+          "Y": 120
+        },
+        {
+          "X": 80,
+          "Y": 120
+        },
+        {
+          "X": 80,
+          "Y": 280
+        },
+        {
+          "X": 2300,
+          "Y": 280
+        },
+        {
+          "X": 2240,
+          "Y": 2020
+        },
+        {
+          "X": -2300,
+          "Y": 1900
+        },
+        {
+          "X": -2300,
+          "Y": 280
+        },
+        {
+          "X": -80,
+          "Y": 280
+        }
+      ]
+    }
+  ],
+  "Spawn": {
+    "X": 140,
+    "Y": -0
+  },
+  "Waves": [
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 2,
+          "SpawnRate": 0.55,
+          "Directions": [
+            90
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "runner",
+              "Count": 50
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 5,
+          "SpawnRate": 0.099999964,
+          "Directions": [
+            270
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 200
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 10,
+          "SpawnRate": 0.29999995,
+          "Directions": [
+            270
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "brute",
+              "Count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 10,
+          "SpawnRate": 0.29999995,
+          "Directions": [
+            270
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "brute",
+              "Count": 3
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 10,
+          "SpawnRate": 0.29999995,
+          "Directions": [
+            90
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "brute",
+              "Count": 3
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 10,
+          "SpawnRate": 0.29999995,
+          "Directions": [
+            90
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "runner",
+              "Count": 50
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 10,
+          "SpawnRate": 0.29999995,
+          "Directions": [
+            270
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "runner",
+              "Count": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.099999964,
+          "Directions": [
+            270
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "warden",
+              "Count": 10
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.099999964,
+          "Directions": [
+            90
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "warden",
+              "Count": 10
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.05,
+          "Directions": [
+            90
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 200
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.05,
+          "Directions": [
+            270
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.05,
+          "Directions": [
+            270
+          ],
+          "Spread": 15,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 400
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.05,
+          "Directions": [
+            90
+          ],
+          "Spread": 15,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.34999996,
+          "Directions": [
+            270,
+            90
+          ],
+          "Spread": 15,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 500
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.34999996,
+          "Directions": [
+            270,
+            90
+          ],
+          "Spread": 15,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "jammer",
+              "Count": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 1.9999992,
+          "Directions": [
+            270,
+            90
+          ],
+          "Spread": 20,
+          "Elite": true,
+          "Enemies": [
+            {
+              "Type": "brute",
+              "Count": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.55,
+          "Directions": [
+            270
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "broodmother",
+              "Count": 1
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.55,
+          "Directions": [
+            90
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "broodmother",
+              "Count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 0.55,
+          "Directions": [
+            90,
+            270
+          ],
+          "Spread": 20,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "jammer",
+              "Count": 100
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

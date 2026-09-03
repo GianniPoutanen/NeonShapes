@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<XnaContent xmlns:Graphics="Microsoft.Xna.Framework.Content.Pipeline.Graphics">
+  <!-- Alpha Male Modern: screen titles only. It has letters and digits but
+       not the full symbol set, so DefaultCharacter is one it actually owns. -->
+  <Asset Type="Graphics:FontDescription">
+    <FontName>AlphaMaleModern.ttf</FontName>
+    <Size>44</Size>
+    <Spacing>2</Spacing>
+    <UseKerning>true</UseKerning>
+    <Style>Regular</Style>
+    <DefaultCharacter>-</DefaultCharacter>
+    <CharacterRegions>
+      <CharacterRegion>
+        <Start>&#32;</Start>
+        <End>&#59;</End>
+      </CharacterRegion>
+      <CharacterRegion>
+        <Start>&#61;</Start>
+        <End>&#61;</End>
+      </CharacterRegion>
+      <CharacterRegion>
+        <Start>&#65;</Start>
+        <End>&#90;</End>
+      </CharacterRegion>
+      <CharacterRegion>
+        <Start>&#97;</Start>
+        <End>&#122;</End>
+      </CharacterRegion>
+    </CharacterRegions>
+  </Asset>
+</XnaContent>

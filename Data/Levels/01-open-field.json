@@ -1,0 +1,234 @@
+{
+  "Name": "Open Field",
+  "Order": 3,
+  "BonusShards": 0,
+  "BonusCores": 0,
+  "ArenaRadius": 1040,
+  "Obstacles": [],
+  "Polygons": [],
+  "Spawn": null,
+  "Waves": [
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 1,
+          "Directions": [
+            0
+          ],
+          "Spread": 50,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 4,
+          "SpawnRate": 0.9,
+          "Directions": [
+            90,
+            270
+          ],
+          "Spread": 50,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 4,
+          "SpawnRate": 0.8,
+          "Directions": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "Spread": 60,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 8
+            },
+            {
+              "Type": "runner",
+              "Count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 5,
+          "SpawnRate": 0.7,
+          "Directions": [
+            45,
+            135,
+            225,
+            315
+          ],
+          "Spread": 70,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 10
+            },
+            {
+              "Type": "runner",
+              "Count": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 5,
+          "SpawnRate": 0.8,
+          "Directions": [
+            0
+          ],
+          "Spread": 45,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 10
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 9,
+          "SpawnRate": 0.6,
+          "Directions": [
+            180
+          ],
+          "Spread": 45,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "runner",
+              "Count": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 5,
+          "SpawnRate": 0.5,
+          "Directions": [
+            90
+          ],
+          "Spread": 60,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 12
+            },
+            {
+              "Type": "runner",
+              "Count": 4
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 5,
+          "SpawnRate": 0.5,
+          "Directions": [
+            270
+          ],
+          "Spread": 60,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 12
+            },
+            {
+              "Type": "runner",
+              "Count": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 6,
+          "SpawnRate": 0.5,
+          "Directions": [
+            0
+          ],
+          "Spread": 40,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "brute",
+              "Count": 2
+            },
+            {
+              "Type": "grunt",
+              "Count": 8
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 12,
+          "SpawnRate": 0.4,
+          "Directions": [
+            180
+          ],
+          "Spread": 40,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 12
+            },
+            {
+              "Type": "runner",
+              "Count": 8
+            }
+          ]
+        },
+        {
+          "SpawnDelay": 18,
+          "SpawnRate": 0.6,
+          "Directions": null,
+          "Spread": 60,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "runner",
+              "Count": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

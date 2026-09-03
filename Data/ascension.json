@@ -1,0 +1,485 @@
+[
+  {
+    "Id": "ascadapt",
+    "Name": "Adaptation",
+    "Desc": "unlock the choose-3 draft",
+    "Icon": "3",
+    "X": 0,
+    "Y": 120,
+    "MaxLevel": 1,
+    "BaseCost": 1,
+    "CostGrowth": 2,
+    "Requires": null,
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 48,
+    "Effects": {
+      "choose3": 1
+    }
+  },
+  {
+    "Id": "ascstipend",
+    "Name": "Stipend",
+    "Desc": "\u002B50 shards once per ascension /lv",
+    "Icon": "S",
+    "X": -200,
+    "Y": 40,
+    "MaxLevel": 3,
+    "BaseCost": 3,
+    "CostGrowth": 2,
+    "Requires": "ascadapt",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Costs": [
+      5,
+      10,
+      20
+    ],
+    "Effects": {
+      "runStipend": 50
+    }
+  },
+  {
+    "Id": "ascawaken",
+    "Name": "Awakened Core",
+    "Desc": "the base fires at nearby enemies",
+    "Icon": "O",
+    "X": -120,
+    "Y": 40,
+    "MaxLevel": 1,
+    "BaseCost": 2,
+    "CostGrowth": 2,
+    "Requires": "ascadapt",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "awakenedCore": 1
+    }
+  },
+  {
+    "Id": "ascdamage",
+    "Name": "Overclock",
+    "Desc": "\u002B10% ALL damage /lv",
+    "Icon": "*",
+    "X": 120,
+    "Y": 120,
+    "MaxLevel": 5,
+    "BaseCost": 3,
+    "CostGrowth": 1.6,
+    "Requires": "ascadapt",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Costs": [
+      1,
+      5,
+      15,
+      30,
+      80
+    ],
+    "Effects": {
+      "globalDamageMult": 0.1
+    }
+  },
+  {
+    "Id": "asclegacy",
+    "Name": "Legacy",
+    "Desc": "keep 25% of shards on reset /lv",
+    "Icon": "$",
+    "X": -200,
+    "Y": -40,
+    "MaxLevel": 3,
+    "BaseCost": 4,
+    "CostGrowth": 2,
+    "Requires": "ascstipend",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "legacy": 0.25
+    }
+  },
+  {
+    "Id": "ascburn",
+    "Name": "Controlled Burn",
+    "Desc": "ascend anytime from level select",
+    "Icon": "C",
+    "X": -30,
+    "Y": 240,
+    "MaxLevel": 1,
+    "BaseCost": 3,
+    "CostGrowth": 2,
+    "Requires": "ascadapt",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "controlledburn": 1
+    }
+  },
+  {
+    "Id": "ascheirloom",
+    "Name": "War Surplus",
+    "Desc": "\u002B1 machine gun turret, always",
+    "Icon": "M",
+    "X": 200,
+    "Y": 120,
+    "MaxLevel": 1,
+    "BaseCost": 4,
+    "CostGrowth": 2,
+    "Requires": "ascdamage",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 38,
+    "Costs": [
+      3
+    ],
+    "Effects": {
+      "towerMachinegun": 1
+    }
+  },
+  {
+    "Id": "ascexecute",
+    "Name": "Executioner",
+    "Desc": "your hits kill enemies below 10% hp",
+    "Icon": "E",
+    "X": 200,
+    "Y": 200,
+    "MaxLevel": 2,
+    "BaseCost": 20,
+    "CostGrowth": 2,
+    "Requires": "ascdamage",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 42,
+    "Effects": {
+      "executioner": 0.1
+    }
+  },
+  {
+    "Id": "ascmomentum",
+    "Name": "Momentum",
+    "Desc": "kills grant \u002B1% speed for 5s (20 stacks)",
+    "Icon": "M",
+    "X": 200,
+    "Y": 40,
+    "MaxLevel": 1,
+    "BaseCost": 7,
+    "CostGrowth": 2,
+    "Requires": "ascheirloom",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "momentum": 0.01
+    }
+  },
+  {
+    "Id": "asccorerate",
+    "Name": "Core Cadence",
+    "Desc": "\u002B50% core fire rate /lv",
+    "Icon": "^",
+    "X": -120,
+    "Y": -120,
+    "MaxLevel": 6,
+    "BaseCost": 3,
+    "CostGrowth": 2,
+    "Requires": "asccorereach",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "coreRateMult": 0.5
+    }
+  },
+  {
+    "Id": "asccorereach",
+    "Name": "Core Reach",
+    "Desc": "\u002B20% core range /lv",
+    "Icon": "\u003E",
+    "X": -120,
+    "Y": -40,
+    "MaxLevel": 3,
+    "BaseCost": 3,
+    "CostGrowth": 4,
+    "Requires": "ascawaken",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "coreRangeMult": 0.2
+    }
+  },
+  {
+    "Id": "ascwindfall",
+    "Name": "Windfall",
+    "Desc": "\u002B10 shards per wave /lv",
+    "Icon": "W",
+    "X": -280,
+    "Y": 40,
+    "MaxLevel": 3,
+    "BaseCost": 5,
+    "CostGrowth": 1.85,
+    "Requires": "ascstipend",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "waveShards": 10
+    }
+  },
+  {
+    "Id": "ascoverseer",
+    "Name": "Overseer",
+    "Desc": "turrets crit with your crit stats",
+    "Icon": "V",
+    "X": 280,
+    "Y": 120,
+    "MaxLevel": 1,
+    "BaseCost": 5,
+    "CostGrowth": 2,
+    "Requires": "ascheirloom",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 44,
+    "Effects": {
+      "overseer": 1
+    }
+  },
+  {
+    "Id": "unlockrare",
+    "Name": "Rare Finds",
+    "Desc": "rare cards can appear",
+    "Icon": "R",
+    "X": 0,
+    "Y": -40,
+    "MaxLevel": 1,
+    "BaseCost": 50,
+    "CostGrowth": 2,
+    "Requires": "ascadapt",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 48,
+    "Effects": {
+      "unlockRare": 1
+    }
+  },
+  {
+    "Id": "reroll",
+    "Name": "Second Look",
+    "Desc": "\u002B1 draft reroll /lv",
+    "Icon": "?",
+    "X": 80,
+    "Y": 40,
+    "MaxLevel": 3,
+    "BaseCost": 2,
+    "CostGrowth": 1.6,
+    "Requires": "unlockrare",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "rerolls": 1
+    }
+  },
+  {
+    "Id": "asccurate",
+    "Name": "Curated Pool",
+    "Desc": "\u002B1 draft ban slot /lv (BAN button in the draft)",
+    "Icon": "X",
+    "X": 120,
+    "Y": -160,
+    "MaxLevel": 4,
+    "BaseCost": 3,
+    "CostGrowth": 2,
+    "Requires": "unlockrare",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "banSlots": 1
+    }
+  },
+  {
+    "Id": "ascecho",
+    "Name": "Echo Draft",
+    "Desc": "your first card each run applies twice",
+    "Icon": "2",
+    "X": 80,
+    "Y": -40,
+    "MaxLevel": 1,
+    "BaseCost": 5,
+    "CostGrowth": 2,
+    "Requires": "unlockrare",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "echoDraft": 1
+    }
+  },
+  {
+    "Id": "ascfastfwd",
+    "Name": "Fast Forward",
+    "Desc": "skip waves already beaten this cycle",
+    "Icon": "\u003E",
+    "X": 30,
+    "Y": 240,
+    "MaxLevel": 1,
+    "BaseCost": 1,
+    "CostGrowth": 2,
+    "Requires": "ascadapt",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "waveSkip": 1
+    }
+  },
+  {
+    "Id": "ascblueprint",
+    "Name": "Blueprints",
+    "Desc": "your last tower layout auto-builds at run start",
+    "Icon": "b",
+    "X": -90,
+    "Y": 240,
+    "MaxLevel": 1,
+    "BaseCost": 5,
+    "CostGrowth": 2,
+    "Requires": "ascadapt",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 36,
+    "Effects": {
+      "blueprints": 1
+    }
+  },
+  {
+    "Id": "ascwealth",
+    "Name": "Prosperity",
+    "Desc": "\u002B25% shard value /lv",
+    "Icon": "%",
+    "X": -360,
+    "Y": 40,
+    "MaxLevel": 4,
+    "BaseCost": 20,
+    "CostGrowth": 2,
+    "Requires": "ascwindfall",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "shardValueMult": 0.25
+    }
+  },
+  {
+    "Id": "ascarsenal",
+    "Name": "Arsenal",
+    "Desc": "choose a weapon at level start",
+    "Icon": "A",
+    "X": 280,
+    "Y": 40,
+    "MaxLevel": 1,
+    "BaseCost": 8,
+    "CostGrowth": 2,
+    "Requires": "ascheirloom",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 48,
+    "Effects": {
+      "loadout": 1
+    }
+  },
+  {
+    "Id": "choices",
+    "Name": "Wider Menu",
+    "Desc": "draft shows 4 options",
+    "Icon": "4",
+    "X": 120,
+    "Y": -240,
+    "MaxLevel": 1,
+    "BaseCost": 4,
+    "CostGrowth": 2,
+    "Requires": "unlockepic",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "choices": 1
+    }
+  },
+  {
+    "Id": "unlockepic",
+    "Name": "Epic Finds",
+    "Desc": "epic cards can appear",
+    "Icon": "E",
+    "X": 0,
+    "Y": -200,
+    "MaxLevel": 1,
+    "BaseCost": 50,
+    "CostGrowth": 2,
+    "Requires": "unlockrare",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 48,
+    "Effects": {
+      "unlockEpic": 1
+    }
+  },
+  {
+    "Id": "unlocklegendary",
+    "Name": "Legendary Finds",
+    "Desc": "legendary cards appear",
+    "Icon": "!",
+    "X": 0,
+    "Y": -360,
+    "MaxLevel": 1,
+    "BaseCost": 8,
+    "CostGrowth": 2,
+    "Requires": "unlockepic",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 48,
+    "Effects": {
+      "unlockLegendary": 1
+    }
+  },
+  {
+    "Id": "ascgambit",
+    "Name": "Opening Gambit",
+    "Desc": "\u002B1 free draft pick at run start /lv",
+    "Icon": "G",
+    "X": 120,
+    "Y": -320,
+    "MaxLevel": 2,
+    "BaseCost": 4,
+    "CostGrowth": 2,
+    "Requires": "unlockepic",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "openingGambit": 1
+    }
+  },
+  {
+    "Id": "asccoredmg2",
+    "Name": "Core Focus",
+    "Desc": "\u002B5 core damage /lv",
+    "Icon": "*",
+    "X": -120,
+    "Y": -200,
+    "MaxLevel": 4,
+    "BaseCost": 3,
+    "CostGrowth": 3,
+    "Requires": "asccorerate",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "coreDamage": 5
+    }
+  },
+  {
+    "Id": "ascmap",
+    "Name": "Tactical Overlay",
+    "Desc": "minimap of the whole arena, top right",
+    "Icon": "#",
+    "X": 90,
+    "Y": 240,
+    "MaxLevel": 1,
+    "BaseCost": 3,
+    "CostGrowth": 2,
+    "Requires": "ascadapt",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "minimap": 1
+    }
+  }
+]

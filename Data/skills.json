@@ -1,0 +1,1029 @@
+[
+  {
+    "Id": "towermg",
+    "Name": "Babys First Machine Gun",
+    "Names": [
+      "Babys First Machine Gun",
+      "Babys First Machine Gun",
+      "Just One More Please1",
+      "Ok Last One"
+    ],
+    "Desc": "\u002B1 turret /lv",
+    "Icon": "M",
+    "X": 0,
+    "Y": -160,
+    "MaxLevel": 3,
+    "BaseCost": 10,
+    "CostGrowth": 1.5,
+    "Requires": "beep",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 48,
+    "Costs": [
+      10,
+      80,
+      200
+    ],
+    "Effects": {
+      "towerMachinegun": 1
+    }
+  },
+  {
+    "Id": "thorns",
+    "Name": "Static Field",
+    "Desc": "base attackers take 3 dmg",
+    "Icon": "T",
+    "X": 0,
+    "Y": 160,
+    "MaxLevel": 1,
+    "BaseCost": 20,
+    "CostGrowth": 1.5,
+    "Requires": "beep",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Costs": [
+      5
+    ],
+    "Effects": {
+      "thorns": 3
+    }
+  },
+  {
+    "Id": "dividends",
+    "Name": "Dividends",
+    "Desc": "\u002B5 shards per wave /lv",
+    "Icon": "W",
+    "X": 160,
+    "Y": 120,
+    "MaxLevel": 3,
+    "BaseCost": 10,
+    "CostGrowth": 4,
+    "Requires": "beep",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 46,
+    "Costs": [
+      5,
+      25,
+      100
+    ],
+    "Effects": {
+      "waveShards": 5
+    }
+  },
+  {
+    "Id": "damage",
+    "Name": "Sharper Bolts",
+    "Desc": "\u002B0.5 damage /lv",
+    "Icon": "*",
+    "X": 120,
+    "Y": -40,
+    "MaxLevel": 3,
+    "BaseCost": 5,
+    "CostGrowth": 1.5,
+    "Requires": "beep",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Costs": [
+      1,
+      15,
+      50
+    ],
+    "Effects": {
+      "damage": 0.5
+    }
+  },
+  {
+    "Id": "firerate",
+    "Name": "Rapid Fire",
+    "Desc": "\u002B15% fire rate /lv",
+    "Icon": "^",
+    "X": 200,
+    "Y": -120,
+    "MaxLevel": 3,
+    "BaseCost": 12,
+    "CostGrowth": 1.5,
+    "Requires": "damage",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Costs": [
+      5,
+      20,
+      60
+    ],
+    "Effects": {
+      "fireRateMult": 0.15
+    }
+  },
+  {
+    "Id": "mgdamage",
+    "Name": "AP Rounds",
+    "Desc": "\u002B0.5 turret damage /lv",
+    "Icon": "*",
+    "X": -80,
+    "Y": -160,
+    "MaxLevel": 5,
+    "BaseCost": 15,
+    "CostGrowth": 1.5,
+    "Requires": "towermg",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Costs": [
+      15,
+      50,
+      100,
+      150,
+      200
+    ],
+    "Effects": {
+      "mgDamage": 0.5
+    }
+  },
+  {
+    "Id": "mgrate",
+    "Name": "Rapid Servos",
+    "Desc": "\u002B15% turret rate /lv",
+    "Icon": "^",
+    "X": -80,
+    "Y": -240,
+    "MaxLevel": 4,
+    "BaseCost": 20,
+    "CostGrowth": 1.5,
+    "Requires": "mgrange",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Costs": [
+      20,
+      40,
+      100,
+      200
+    ],
+    "Effects": {
+      "mgRateMult": 0.15
+    }
+  },
+  {
+    "Id": "mgrange",
+    "Name": "Long Barrels",
+    "Desc": "\u002B12% turret range /lv",
+    "Icon": "\u003E",
+    "X": 0,
+    "Y": -240,
+    "MaxLevel": 3,
+    "BaseCost": 20,
+    "CostGrowth": 2.5,
+    "Requires": "towermg",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "mgRangeMult": 0.12
+    }
+  },
+  {
+    "Id": "towerstasis",
+    "Name": "Stasis Field",
+    "Desc": "\u002B1 stasis field /lv",
+    "Icon": "S",
+    "X": -80,
+    "Y": 240,
+    "MaxLevel": 1,
+    "BaseCost": 30,
+    "CostGrowth": 1.5,
+    "Requires": "thorns",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 48,
+    "Costs": [
+      150
+    ],
+    "Effects": {
+      "towerStasis": 1
+    }
+  },
+  {
+    "Id": "accuracy",
+    "Name": "Stabilizers",
+    "Desc": "-10% bullet spread /lv",
+    "Icon": "|",
+    "X": 200,
+    "Y": -200,
+    "MaxLevel": 5,
+    "BaseCost": 8,
+    "CostGrowth": 1.5,
+    "Requires": "firerate",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Costs": [
+      15,
+      30,
+      60,
+      120,
+      180
+    ],
+    "Effects": {
+      "accuracy": 0.1
+    }
+  },
+  {
+    "Id": "longshot",
+    "Name": "Long Shots",
+    "Desc": "\u002B10% bullet range /lv",
+    "Icon": "-",
+    "X": 280,
+    "Y": -200,
+    "MaxLevel": 4,
+    "BaseCost": 15,
+    "CostGrowth": 2,
+    "Requires": "accuracy",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "bulletRangeMult": 0.1
+    }
+  },
+  {
+    "Id": "crit",
+    "Name": "Critical Strikes",
+    "Desc": "\u002B10% crit chance /lv",
+    "Icon": "x",
+    "X": 200,
+    "Y": -40,
+    "MaxLevel": 3,
+    "BaseCost": 20,
+    "CostGrowth": 3,
+    "Requires": "damage",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "critChance": 0.1
+    }
+  },
+  {
+    "Id": "velocity2",
+    "Name": "Hot Rounds",
+    "Desc": "\u002B40% bullet speed /lv",
+    "Icon": "\u003E",
+    "X": 280,
+    "Y": -120,
+    "MaxLevel": 3,
+    "BaseCost": 20,
+    "CostGrowth": 2.5,
+    "Requires": "firerate",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "bulletSpeedMult": 0.4
+    }
+  },
+  {
+    "Id": "prospector",
+    "Name": "Prospector",
+    "Desc": "\u002B20% shard value /lv",
+    "Icon": "$",
+    "X": 240,
+    "Y": 120,
+    "MaxLevel": 5,
+    "BaseCost": 50,
+    "CostGrowth": 2,
+    "Requires": "dividends",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "shardValueMult": 0.2
+    }
+  },
+  {
+    "Id": "movespeed",
+    "Name": "Swift Circle",
+    "Desc": "\u002B6% move speed /lv",
+    "Icon": "~",
+    "X": 120,
+    "Y": -120,
+    "MaxLevel": 5,
+    "BaseCost": 3,
+    "CostGrowth": 2,
+    "Requires": "damage",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Costs": [
+      3,
+      10,
+      40,
+      80,
+      120
+    ],
+    "Effects": {
+      "moveSpeedMult": 0.06
+    }
+  },
+  {
+    "Id": "critdmg",
+    "Name": "Lethal Strikes",
+    "Desc": "\u002B0.5x crit damage /lv",
+    "Icon": "X",
+    "X": 280,
+    "Y": -40,
+    "MaxLevel": 1,
+    "BaseCost": 100,
+    "CostGrowth": 1.8,
+    "Requires": "crit",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 36,
+    "Effects": {
+      "critDamage": 0.5
+    }
+  },
+  {
+    "Id": "towercannon",
+    "Name": "Cannon",
+    "Desc": "\u002B1 cannon /lv",
+    "Icon": "C",
+    "X": -200,
+    "Y": -160,
+    "MaxLevel": 1,
+    "Currency": "cores",
+    "BaseCost": 1,
+    "CostGrowth": 1.5,
+    "Requires": "mgdamage",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 48,
+    "Costs": [
+      1
+    ],
+    "Effects": {
+      "towerCannon": 1
+    }
+  },
+  {
+    "Id": "towertesla",
+    "Name": "Tesla Coil",
+    "Desc": "\u002B1 tesla coil /lv",
+    "Icon": "Z",
+    "X": 375,
+    "Y": 120,
+    "MaxLevel": 3,
+    "BaseCost": 100,
+    "CostGrowth": 1.5,
+    "Requires": "prospector",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 48,
+    "Effects": {
+      "towerTesla": 1
+    }
+  },
+  {
+    "Id": "stasisslow",
+    "Name": "Deep Freeze",
+    "Desc": "\u002B10% stasis slow /lv",
+    "Icon": "*",
+    "X": -160,
+    "Y": 320,
+    "MaxLevel": 3,
+    "BaseCost": 100,
+    "CostGrowth": 1.5,
+    "Requires": "towerstasis",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "stasisSlow": 0.1
+    }
+  },
+  {
+    "Id": "stasisrange",
+    "Name": "Wide Field",
+    "Desc": "\u002B15% stasis range /lv",
+    "Icon": "\u003E",
+    "X": -80,
+    "Y": 320,
+    "MaxLevel": 3,
+    "BaseCost": 100,
+    "CostGrowth": 2,
+    "Requires": "towerstasis",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "stasisRangeMult": 0.15
+    }
+  },
+  {
+    "Id": "mgarc",
+    "Name": "Wide Mount",
+    "Desc": "\u002B10 deg turret arc /lv",
+    "Icon": "\u003C",
+    "X": 0,
+    "Y": -320,
+    "MaxLevel": 3,
+    "BaseCost": 20,
+    "CostGrowth": 2.5,
+    "Requires": "mgrange",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "mgArc": 10
+    }
+  },
+  {
+    "Id": "baseshock",
+    "Name": "Kinetic Plating",
+    "Desc": "base hits shove attackers",
+    "Icon": "K",
+    "X": -0,
+    "Y": 240,
+    "MaxLevel": 3,
+    "BaseCost": 35,
+    "CostGrowth": 1.5,
+    "Requires": "thorns",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "baseShock": 1
+    }
+  },
+  {
+    "Id": "basehp",
+    "Name": "Reinforced Core",
+    "Desc": "\u002B5 base hp /lv",
+    "Icon": "B",
+    "X": -80,
+    "Y": 160,
+    "MaxLevel": 4,
+    "BaseCost": 15,
+    "CostGrowth": 1.5,
+    "Requires": "thorns",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "baseHp": 5
+    }
+  },
+  {
+    "Id": "teslachain",
+    "Name": "Arc Splitter",
+    "Desc": "\u002B1 chain jump /lv",
+    "Icon": "\u002B",
+    "X": 375,
+    "Y": 300,
+    "MaxLevel": 3,
+    "BaseCost": 30,
+    "CostGrowth": 1.5,
+    "Requires": "towertesla",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "teslaChain": 1
+    }
+  },
+  {
+    "Id": "teslarange",
+    "Name": "Conductors",
+    "Desc": "\u002B12% tesla range /lv",
+    "Icon": "\u003E",
+    "X": 455,
+    "Y": 120,
+    "MaxLevel": 3,
+    "BaseCost": 20,
+    "CostGrowth": 1.5,
+    "Requires": "towertesla",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "teslaRangeMult": 0.12
+    }
+  },
+  {
+    "Id": "teslarate",
+    "Name": "Capacitors",
+    "Desc": "\u002B20% tesla rate /lv",
+    "Icon": "^",
+    "X": 455,
+    "Y": 300,
+    "MaxLevel": 3,
+    "BaseCost": 25,
+    "CostGrowth": 1.5,
+    "Requires": "teslarange",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "teslaRateMult": 0.2
+    }
+  },
+  {
+    "Id": "teslazap",
+    "Name": "High Voltage",
+    "Desc": "\u002B0.5 tesla damage /lv",
+    "Icon": "*",
+    "X": 375,
+    "Y": 220,
+    "MaxLevel": 4,
+    "BaseCost": 20,
+    "CostGrowth": 1.5,
+    "Requires": "towertesla",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "teslaDamage": 0.5
+    }
+  },
+  {
+    "Id": "towermg2",
+    "Name": "Machine Gun",
+    "Desc": "\u002B1 machine gun turret",
+    "Icon": "M",
+    "X": 0,
+    "Y": -400,
+    "MaxLevel": 3,
+    "Currency": "shards",
+    "BaseCost": 300,
+    "CostGrowth": 1.5,
+    "Requires": "mgarc",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 48,
+    "Costs": [
+      500,
+      1000,
+      1500
+    ],
+    "Effects": {
+      "towerMachinegun": 1
+    }
+  },
+  {
+    "Id": "cannondmg",
+    "Name": "Siege Shells",
+    "Desc": "\u002B2 cannon damage /lv",
+    "Icon": "*",
+    "X": -200,
+    "Y": -240,
+    "MaxLevel": 4,
+    "BaseCost": 25,
+    "CostGrowth": 1.5,
+    "Requires": "towercannon",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "cannonDamage": 2
+    }
+  },
+  {
+    "Id": "cannonrange",
+    "Name": "Rifled Barrel",
+    "Desc": "\u002B12% cannon range /lv",
+    "Icon": "\u003E",
+    "X": -280,
+    "Y": -240,
+    "MaxLevel": 3,
+    "BaseCost": 20,
+    "CostGrowth": 1.5,
+    "Requires": "cannondmg",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "cannonRangeMult": 0.12
+    }
+  },
+  {
+    "Id": "cannonpierce",
+    "Name": "Heavy Bore",
+    "Desc": "\u002B1 shell pierce /lv",
+    "Icon": "=",
+    "X": -200,
+    "Y": -320,
+    "MaxLevel": 2,
+    "BaseCost": 45,
+    "CostGrowth": 1.5,
+    "Requires": "cannondmg",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "cannonPierce": 1
+    }
+  },
+  {
+    "Id": "cannonarc",
+    "Name": "Wide Cradle",
+    "Desc": "\u002B10 deg cannon arc /lv",
+    "Icon": "\u003C",
+    "X": -280,
+    "Y": -160,
+    "MaxLevel": 3,
+    "BaseCost": 25,
+    "CostGrowth": 1.5,
+    "Requires": "towercannon",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "cannonArc": 10
+    }
+  },
+  {
+    "Id": "beep",
+    "Name": "WOW",
+    "Names": [
+      "WOW",
+      "BEEP",
+      "BOOP",
+      "BOP"
+    ],
+    "Desc": "it beeps",
+    "Icon": "b",
+    "X": 0,
+    "Y": 0,
+    "MaxLevel": 3,
+    "BaseCost": 1,
+    "CostGrowth": 1,
+    "Requires": null,
+    "RequiresLevel": 1,
+    "GateFull": true,
+    "Size": 80,
+    "Effects": {}
+  },
+  {
+    "Id": "towerflamer",
+    "Name": "Flamethrower",
+    "Desc": "\u002B1 flamethrower /lv (needs Pyrotechnics)",
+    "Icon": "F",
+    "X": -115,
+    "Y": 0,
+    "MaxLevel": 1,
+    "BaseCost": 30,
+    "CostGrowth": 1.5,
+    "Requires": "beep",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 48,
+    "Effects": {
+      "towerFlamer": 1
+    }
+  },
+  {
+    "Id": "flamedmg",
+    "Name": "Hotter Flames",
+    "Desc": "\u002B0.5 burn damage per tick /lv",
+    "Icon": "*",
+    "X": -235,
+    "Y": 80,
+    "MaxLevel": 4,
+    "BaseCost": 20,
+    "CostGrowth": 1.5,
+    "Requires": "flamedur",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "flameDamage": 0.5
+    }
+  },
+  {
+    "Id": "flamedur",
+    "Name": "Lingering Burn",
+    "Desc": "\u002B1s burn duration /lv",
+    "Icon": "\u0026",
+    "X": -235,
+    "Y": -0,
+    "MaxLevel": 3,
+    "BaseCost": 20,
+    "CostGrowth": 1.5,
+    "Requires": "towerflamer",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "flameDuration": 1
+    }
+  },
+  {
+    "Id": "flamearc",
+    "Name": "Wide Nozzle",
+    "Desc": "\u002B10 deg flame arc /lv",
+    "Icon": "\u003C",
+    "X": -315,
+    "Y": 80,
+    "MaxLevel": 3,
+    "BaseCost": 20,
+    "CostGrowth": 1.5,
+    "Requires": "flamerange",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "flameArc": 10
+    }
+  },
+  {
+    "Id": "flamerange",
+    "Name": "Pressurized Tank",
+    "Desc": "\u002B15% flame range /lv",
+    "Icon": "\u003E",
+    "X": -315,
+    "Y": -0,
+    "MaxLevel": 3,
+    "BaseCost": 20,
+    "CostGrowth": 1.5,
+    "Requires": "flamedur",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "flameRangeMult": 0.15
+    }
+  },
+  {
+    "Id": "flamespeed",
+    "Name": "Frenzied Pan",
+    "Desc": "\u002B30% jet pan speed /lv",
+    "Icon": "^",
+    "X": -395,
+    "Y": -0,
+    "MaxLevel": 3,
+    "BaseCost": 20,
+    "CostGrowth": 1.5,
+    "Requires": "flamerange",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "flameSpeed": 0.3
+    }
+  },
+  {
+    "Id": "flametwin",
+    "Name": "Twin Nozzles",
+    "Desc": "second jet, and jets deal direct damage",
+    "Icon": "2",
+    "X": -480,
+    "Y": 80,
+    "MaxLevel": 1,
+    "Currency": "cores",
+    "BaseCost": 3,
+    "CostGrowth": 2,
+    "Requires": "flamespeed",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "flameTwin": 1
+    }
+  },
+  {
+    "Id": "flamevuln",
+    "Name": "Melting Point",
+    "Desc": "burning enemies take \u002B15% damage /lv",
+    "Icon": "!",
+    "X": -480,
+    "Y": -80,
+    "MaxLevel": 3,
+    "Currency": "cores",
+    "BaseCost": 2,
+    "CostGrowth": 2,
+    "Requires": "flamespeed",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "burnVuln": 0.15
+    }
+  },
+  {
+    "Id": "towermortar",
+    "Name": "Mortar",
+    "Desc": "\u002B1 mortar /lv",
+    "Icon": "m",
+    "X": -315,
+    "Y": -80,
+    "MaxLevel": 2,
+    "BaseCost": 35,
+    "CostGrowth": 1.5,
+    "Requires": "flamerange",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "towerMortar": 1
+    }
+  },
+  {
+    "Id": "cannonburst",
+    "Name": "Bursting Shells",
+    "Desc": "shells explode on final impact",
+    "Icon": "O",
+    "X": -280,
+    "Y": -320,
+    "MaxLevel": 1,
+    "Currency": "cores",
+    "BaseCost": 2,
+    "CostGrowth": 2,
+    "Requires": "cannonpierce",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 48,
+    "Effects": {
+      "cannonExplode": 1
+    }
+  },
+  {
+    "Id": "cannonblastr",
+    "Name": "Wider Burst",
+    "Desc": "\u002B20px shell blast /lv",
+    "Icon": "\u003E",
+    "X": -360,
+    "Y": -320,
+    "MaxLevel": 3,
+    "Currency": "cores",
+    "BaseCost": 1,
+    "CostGrowth": 2,
+    "Requires": "cannonburst",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "cannonBlastRadius": 20
+    }
+  },
+  {
+    "Id": "cannonblastd",
+    "Name": "Packed Charges",
+    "Desc": "\u002B25% shell blast damage /lv",
+    "Icon": "*",
+    "X": -280,
+    "Y": -400,
+    "MaxLevel": 3,
+    "Currency": "cores",
+    "BaseCost": 1,
+    "CostGrowth": 2,
+    "Requires": "cannonburst",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "cannonBlastDmg": 0.25
+    }
+  },
+  {
+    "Id": "cannonshrap",
+    "Name": "Muzzle Shrapnel",
+    "Desc": "each shot sprays close-range shrapnel",
+    "Icon": "%",
+    "X": -360,
+    "Y": -160,
+    "MaxLevel": 1,
+    "Currency": "cores",
+    "BaseCost": 1,
+    "CostGrowth": 2,
+    "Requires": "cannonarc",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Size": 48,
+    "Effects": {
+      "cannonShrapnel": 1
+    }
+  },
+  {
+    "Id": "towerflamer2",
+    "Name": "Flamethrower",
+    "Desc": "\u002B1 flamethrower /lv (needs Pyrotechnics)",
+    "Icon": "F",
+    "X": -395,
+    "Y": 80,
+    "MaxLevel": 2,
+    "BaseCost": 100,
+    "CostGrowth": 2,
+    "Requires": "flamerange",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "towerFlamer": 1
+    }
+  },
+  {
+    "Id": "damage2",
+    "Name": "Sharper Bolts",
+    "Desc": "\u002B0.5 damage /lv",
+    "Icon": "*",
+    "X": 355,
+    "Y": -275,
+    "MaxLevel": 5,
+    "BaseCost": 100,
+    "CostGrowth": 1.5,
+    "Requires": "longshot",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "damage": 0.5
+    }
+  },
+  {
+    "Id": "critboom",
+    "Name": "Detonating Crits",
+    "Desc": "crit shots explode for 50% damage",
+    "Icon": "O",
+    "X": 370,
+    "Y": -40,
+    "MaxLevel": 1,
+    "BaseCost": 50,
+    "CostGrowth": 1.5,
+    "Requires": "critdmg",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "critBoom": 1
+    }
+  },
+  {
+    "Id": "mgdamage2",
+    "Name": "AP Rounds",
+    "Desc": "\u002B0.5 turret damage /lv",
+    "Icon": "*",
+    "X": -55,
+    "Y": -505,
+    "MaxLevel": 5,
+    "BaseCost": 15,
+    "CostGrowth": 1.5,
+    "Requires": "towermg2",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "mgDamage": 0.5
+    }
+  },
+  {
+    "Id": "mgrate2",
+    "Name": "Rapid Servos",
+    "Desc": "\u002B15% turret rate /lv",
+    "Icon": "^",
+    "X": 75,
+    "Y": -505,
+    "MaxLevel": 4,
+    "BaseCost": 20,
+    "CostGrowth": 1.5,
+    "Requires": "towermg2",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "mgRateMult": 0.15
+    }
+  },
+  {
+    "Id": "mgrange2",
+    "Name": "Long Barrels",
+    "Desc": "\u002B12% turret range /lv",
+    "Icon": "\u003E",
+    "X": -55,
+    "Y": -615,
+    "MaxLevel": 3,
+    "BaseCost": 20,
+    "CostGrowth": 1.5,
+    "Requires": "mgdamage2",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "mgRangeMult": 0.12
+    }
+  },
+  {
+    "Id": "towermg3",
+    "Name": "Machine Gun",
+    "Desc": "\u002B1 turret /lv",
+    "Icon": "M",
+    "X": -170,
+    "Y": -615,
+    "MaxLevel": 1,
+    "BaseCost": 10,
+    "CostGrowth": 1.5,
+    "Requires": "mgrange2",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "towerMachinegun": 1
+    }
+  },
+  {
+    "Id": "mgdouble",
+    "Name": "Double Tap",
+    "Desc": "50% chance to fire a second bullet",
+    "Icon": "2",
+    "X": -55,
+    "Y": -710,
+    "MaxLevel": 1,
+    "Currency": "cores",
+    "BaseCost": 2,
+    "CostGrowth": 2,
+    "Requires": "mgrange2",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "mgDouble": 0.5
+    }
+  },
+  {
+    "Id": "mgdouble2",
+    "Name": "Double Tap",
+    "Desc": "50% chance to fire a second bullet",
+    "Icon": "2",
+    "X": -55,
+    "Y": -785,
+    "MaxLevel": 1,
+    "Currency": "cores",
+    "BaseCost": 2,
+    "CostGrowth": 2,
+    "Requires": "mgdouble",
+    "RequiresLevel": 1,
+    "GateFull": false,
+    "Effects": {
+      "mgDouble": 0.5
+    }
+  }
+]

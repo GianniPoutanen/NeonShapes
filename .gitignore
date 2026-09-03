@@ -1,0 +1,29 @@
+# Build output
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+
+# MonoGame content pipeline intermediates
+Content/bin/
+Content/obj/
+*.mgstats
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.swp
+
+# OS cruft
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local logs and crash dumps
+*.log
+*.dmp
