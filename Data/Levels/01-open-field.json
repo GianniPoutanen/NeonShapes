@@ -1,8 +1,9 @@
 {
   "Name": "Open Field",
-  "Order": 3,
+  "Order": 4,
   "BonusShards": 0,
   "BonusCores": 0,
+  "HideBossBars": false,
   "ArenaRadius": 1040,
   "Obstacles": [],
   "Polygons": [],

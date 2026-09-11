@@ -41,6 +41,7 @@ public class Game1 : Game
 
     private SpriteBatch _spriteBatch;
     private SpriteFont _font;
+    private SpriteFont _smallFont;
     private SpriteFont _titleFont;
     private SpriteFont _signFont;
     private SpriteFont _monoFont;
@@ -122,9 +123,16 @@ public class Game1 : Game
         // need fixed-width glyphs.
         _monoFont = Content.Load<SpriteFont>("Console");
         _font = Content.Load<SpriteFont>("NeonBody");
+        _smallFont = Content.Load<SpriteFont>("NeonSmall");
         _signFont = Content.Load<SpriteFont>("NeonSign");
         _titleFont = Content.Load<SpriteFont>("NeonTitle");
         NeonUI.SignFont = _signFont;
+        NeonUI.SmallFont = _smallFont;
+        // Neuropol's own vertical metrics run tight for stacked UI lines, so
+        // open them up once here — every `font.LineSpacing` reader benefits.
+        _font.LineSpacing += 5;
+        _smallFont.LineSpacing += 4;
+        _signFont.LineSpacing += 3;
         _pixel = new Texture2D(GraphicsDevice, 1, 1);
         _pixel.SetData(new[] { Color.White });
 
@@ -156,6 +164,7 @@ public class Game1 : Game
             Device = GraphicsDevice,
             Shapes = _shapes,
             Font = _font,
+            SmallFont = _smallFont,
             TitleFont = _titleFont,
             SignFont = _signFont,
             MonoFont = _monoFont,
@@ -215,6 +224,8 @@ public class Game1 : Game
                     : null);
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--build") >= 0)
                 sw.DebugBuild();
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--alltowers") >= 0)
+                sw.DebugAllTowers();
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--treeedit") >= 0)
                 sw.OpenTreeEditor();
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--cardedit") >= 0)

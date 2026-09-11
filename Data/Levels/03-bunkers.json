@@ -3,6 +3,7 @@
   "Order": 1,
   "BonusShards": 0,
   "BonusCores": 0,
+  "HideBossBars": false,
   "ArenaRadius": 1360,
   "Obstacles": [
     {

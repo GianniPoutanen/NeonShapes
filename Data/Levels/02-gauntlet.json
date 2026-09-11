@@ -1,8 +1,9 @@
 {
   "Name": "The Gauntlet",
-  "Order": 2,
+  "Order": 3,
   "BonusShards": 0,
   "BonusCores": 0,
+  "HideBossBars": false,
   "ArenaRadius": 1040,
   "Obstacles": [
     {

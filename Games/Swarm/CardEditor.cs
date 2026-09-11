@@ -102,6 +102,23 @@ public class CardEditor
         _ => $"{v:+0.##;-0.##} {key}",
     };
 
+    /// <summary>Swap an effect with its neighbour, keeping the dictionary's
+    /// order (which drives both the description and the row list).</summary>
+    private static bool MoveEffect(PerkDef card, int index, int dir)
+    {
+        var keys = card.Effects.Keys.ToList();
+        int to = index + dir;
+        if (index < 0 || index >= keys.Count || to < 0 || to >= keys.Count)
+            return false;
+        (keys[index], keys[to]) = (keys[to], keys[index]);
+        var values = keys.ToDictionary(k => k, k => card.Effects[k]);
+        card.Effects.Clear();
+        foreach (var k in keys)
+            card.Effects[k] = values[k];
+        RefreshDesc(card);
+        return true;
+    }
+
     private static void RefreshDesc(PerkDef card) =>
         card.Desc = card.Effects.Count == 0
             ? "no effects yet"
@@ -326,6 +343,19 @@ public class CardEditor
         }
 
         int rows = 3 + card2.Effects.Count;
+        bool shift = input.Down(Keys.LeftShift) || input.Down(Keys.RightShift);
+        // Shift + up/down reorders the effects, which is the order they read
+        // in on the card.
+        if (shift && _row >= 3 && (input.Pressed(Keys.Up) || input.Pressed(Keys.Down)))
+        {
+            int step = input.Pressed(Keys.Up) ? -1 : 1;
+            if (MoveEffect(card2, _row - 3, step))
+            {
+                _row += step;
+                Flash("reordered");
+            }
+            return;
+        }
         if (input.Pressed(Keys.Up)) _row = (_row + rows - 1) % rows;
         if (input.Pressed(Keys.Down)) _row = (_row + 1) % rows;
         _row = Math.Clamp(_row, 0, rows - 1);
@@ -453,10 +483,45 @@ public class CardEditor
     private Rectangle HeaderRect(SpriteFont font, int screenW) =>
         new(screenW - 440, ListY, 420, font.LineSpacing + 8);
 
+    /// <summary>Roughly the text column a draft card gives the description, so
+    /// the preview here stacks the same way it will in game.</summary>
+    private const int DescWrapW = 210;
+
+    private List<string> DescLines(SpriteFont font)
+    {
+        var card = Selected;
+        return card == null
+            ? new List<string>()
+            : Wrap(card.Desc, font, DescWrapW);
+    }
+
+    private static List<string> Wrap(string text, SpriteFont font, float width)
+    {
+        var lines = new List<string>();
+        string line = "";
+        foreach (var w in (text ?? "").Split(' '))
+        {
+            string next = line.Length == 0 ? w : line + " " + w;
+            if (font.MeasureString(next).X <= width || line.Length == 0)
+            {
+                line = next;
+                continue;
+            }
+            lines.Add(line);
+            line = w;
+        }
+        if (line.Length > 0)
+            lines.Add(line);
+        return lines.Count == 0 ? new List<string> { "" } : lines;
+    }
+
+    /// <summary>Rows start below the header plus however many lines the
+    /// description currently wraps to.</summary>
     private Rectangle EditRowRect(int i, SpriteFont font, int screenW)
     {
         int lh = font.LineSpacing;
-        return new Rectangle(screenW - 420, 52 + 26 + lh * 2 + i * (lh + 6) - 2, 400, lh + 6);
+        int top = ListY + 26 + lh * (1 + DescLines(font).Count);
+        return new Rectangle(screenW - 420, top + i * (lh + 6) - 2, 400, lh + 6);
     }
 
     public void Draw(SpriteBatch sb, SpriteFont font, Texture2D pixel, int screenW, int screenH)
@@ -470,8 +535,8 @@ public class CardEditor
 
         sb.Draw(pixel, new Rectangle(0, 0, screenW, screenH), Color.FromNonPremultiplied(2, 1, 8, 225));
         sb.DrawString(font, "CARD EDITOR", new Vector2(20, 14), Magenta);
-        sb.DrawString(font, "N: rename  X: drop  E: on/off  del: delete  ctrl+S: save  esc: close",
-            new Vector2(screenW - 800, 14), Faint);
+        sb.DrawString(font, "N: rename  X: drop effect  shift+up/down: reorder  E: on/off  del: delete  ctrl+S: save",
+            new Vector2(screenW - 940, 14), Faint);
 
         // Card list, grouped by category with header rows.
         var listRows = BuildRows();
@@ -522,7 +587,8 @@ public class CardEditor
         {
             int px = screenW - 440, pw = 420;
             int rows = 3 + card.Effects.Count;
-            int ph = 26 + lh * 2 + rows * (lh + 6) + lh * 2 + 16;
+            var descLines = DescLines(font);
+            int ph = 26 + lh * (1 + descLines.Count) + rows * (lh + 6) + lh * 2 + 16;
             sb.Draw(pixel, new Rectangle(px, ListY, pw, ph), Color.FromNonPremultiplied(8, 4, 20, 242));
             sb.Draw(pixel, new Rectangle(px, ListY, 2, ph), _renaming ? Lime : Cyan);
             // Header doubles as the rename field (click it, or press N).
@@ -531,7 +597,9 @@ public class CardEditor
             sb.DrawString(font,
                 _renaming ? $"name: {_nameBuffer}_" : $"{card.Name}  ({card.Id})",
                 new Vector2(px + 14, ListY + 6), _renaming ? Lime : Cyan);
-            sb.DrawString(font, card.Desc, new Vector2(px + 14, ListY + 6 + lh), Dim);
+            // The description stacks exactly as the card will wrap it.
+            for (int d = 0; d < descLines.Count; d++)
+                sb.DrawString(font, descLines[d], new Vector2(px + 14, ListY + 6 + lh * (1 + d)), Dim);
 
             void Row(int i, string label, string value, Color valueColor)
             {

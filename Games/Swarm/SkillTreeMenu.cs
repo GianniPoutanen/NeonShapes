@@ -1246,10 +1246,11 @@ public class SkillTreeMenu
             new Vector2(18, 12 + lh * 2), _asc ? Faint : Magenta);
         string switchHint = _asc ? "A: skill tree   "
             : _save.Ascensions > 0 ? "A: ascension   " : "";
-        sb.DrawString(font, _editMode
+        var hintFont = NeonUI.SmallFont ?? font;
+        sb.DrawString(hintFont, _editMode
                 ? $"drag: move (box-select empty space)   [ ]: snap {Snap:0}px   wheel: resize   MMB: link   ctrl+S: save   F2: done"
                 : $"LMB: buy   RMB: refund   MMB drag: pan   {switchHint}F2: upgrade editor   U/esc: close",
-            new Vector2(18, screenH - lh - 12), Faint);
+            new Vector2(18, screenH - hintFont.LineSpacing - 12), Faint);
         if (_flashTime > 0f)
             sb.DrawString(font, _flash, new Vector2(18, screenH - lh * 2 - 16),
                 _flash.StartsWith("not") || _flash.StartsWith("requires") ? Red : Lime);
@@ -1319,6 +1320,7 @@ public class SkillTreeMenu
     {
         int visible = PaletteVisible(screenH);
         var area = PaletteArea(screenH);
+        font = NeonUI.SmallFont ?? font;
         NeonUI.Frame(sb, pixel, area, Magenta, 0.7f, 6);
         sb.DrawString(font, "ADD UPGRADE (click)", new Vector2(PaletteX + 12, PaletteY + 5), Magenta);
 
@@ -1371,11 +1373,13 @@ public class SkillTreeMenu
 
     private void DrawEditPanel(SpriteBatch sb, SpriteFont font, Texture2D pixel, int screenW, int screenH)
     {
+        // Dense two-column data: the compact face, with room for long values.
+        font = NeonUI.SmallFont ?? font;
         int lh = font.LineSpacing;
         int rows = EditRowCount;
         bool explicitCosts = _selNode.Costs != null;
         int extraStageNote = _selNode.MaxLevel > MaxStageRows ? 1 : 0;
-        int w = 400, h = lh * (rows + 4 + extraStageNote) + 24;
+        int w = 440, h = lh * (rows + 5 + extraStageNote) + 24;
         int x = screenW - w - 18, y = screenH - h - 40;
         NeonUI.Frame(sb, pixel, new Rectangle(x, y, w, h), Magenta, 0.8f, 6);
 
@@ -1384,6 +1388,9 @@ public class SkillTreeMenu
             : _selNode.Names is { Count: > 0 }
                 ? $"{string.Join(" -> ", _selNode.Names)}  ({_selNode.Id})"
                 : $"{_selNode.Name}  ({_selNode.Id})";
+        // Long evolving-name chains would run past the frame: clip to fit.
+        while (header.Length > 8 && font.MeasureString(header).X > w - 24)
+            header = header[..^1];
         sb.DrawString(font, header, new Vector2(x + 12, y + 8), _renaming ? Lime : Cyan);
         string parent = _selNode.Requires == null
             ? "requires: nothing"
@@ -1393,9 +1400,12 @@ public class SkillTreeMenu
         void Row(int i, string label, string value)
         {
             bool sel = i == _editRow;
-            sb.DrawString(font, (sel ? "> " : "  ") + label, new Vector2(x + 12, y + 8 + lh * (i + 2)),
+            string shown = (sel ? "> " : "  ") + label;
+            while (shown.Length > 4 && font.MeasureString(shown).X > 222)
+                shown = shown[..^1];
+            sb.DrawString(font, shown, new Vector2(x + 12, y + 8 + lh * (i + 2)),
                 sel ? Cyan : Dim);
-            sb.DrawString(font, value, new Vector2(x + 205, y + 8 + lh * (i + 2)), sel ? Cyan : Dim);
+            sb.DrawString(font, value, new Vector2(x + 240, y + 8 + lh * (i + 2)), sel ? Cyan : Dim);
         }
 
         Row(0, "max level", _selNode.MaxLevel == 0 ? "infinite" : $"{_selNode.MaxLevel}");
@@ -1429,11 +1439,12 @@ public class SkillTreeMenu
             sb.DrawString(font, $"(+{_selNode.MaxLevel - MaxStageRows} more stages)", new Vector2(x + 12, fy), Faint);
             fy += lh;
         }
-        sb.DrawString(font,
-            "N: rename (a/b/c per level)   P: parent  O: unparent  del: delete  R: reset costs",
+        sb.DrawString(font, "N: rename (a/b/c per lv)   P: parent",
             new Vector2(x + 12, fy), Faint);
-        sb.DrawString(font, $"pos {_selNode.X:0},{_selNode.Y:0}   drag node to move",
+        sb.DrawString(font, "O: unparent   del: delete   R: reset costs",
             new Vector2(x + 12, fy + lh), Faint);
+        sb.DrawString(font, $"pos {_selNode.X:0},{_selNode.Y:0}   drag node to move",
+            new Vector2(x + 12, fy + lh * 2), Faint);
     }
 
     private void DrawNode(SpriteBatch sb, SpriteFont font, Texture2D pixel, SkillNode node,

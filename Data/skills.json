@@ -793,6 +793,7 @@
     "Requires": "flamerange",
     "RequiresLevel": 1,
     "GateFull": false,
+    "Size": 34,
     "Effects": {
       "towerMortar": 1
     }

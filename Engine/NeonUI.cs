@@ -17,6 +17,9 @@ public static class NeonUI
     /// <summary>Neon Future, used for sign lettering. Set once at startup.</summary>
     public static SpriteFont SignFont;
 
+    /// <summary>Compact face for dense panels. Set once at startup.</summary>
+    public static SpriteFont SmallFont;
+
     /// <summary>Alpha Male Modern (titles) covers letters, digits and a few
     /// marks, but not the full symbol set — headlines using anything else fall
     /// back to the body font. Neuropol (signs/body) covers all of ASCII.</summary>
