@@ -1534,7 +1534,7 @@ public class SwarmScene : Scene
 
     // ----------------------------------------------------------------- editor
 
-    private Rectangle WavesButtonRect => new(Ctx.Width - 152, 10, 140, 26);
+    private Rectangle WavesButtonRect => new(Ctx.Width - 170, 10, 152, 30);
 
     private void UpdateEditor(float dt, InputHelper input)
     {
@@ -1828,11 +1828,47 @@ public class SwarmScene : Scene
         }
     }
 
+    // Card strips: waves across the top, the selected wave's groups below,
+    // both scrolled horizontally with the wheel and clicked to select.
+    private const int StripX = 510, StripW = 756;
+    private const int WaveCardW = 132, WaveCardH = 46, WaveStripY = 416;
+    private const int GroupCardW = 158, GroupCardH = 78, GroupStripY = 496;
+    private const int CardGap = 8;
+    private int _waveStripScroll, _groupStripScroll;
+
+    /// <summary>Shard bounty a group is worth, elites included.</summary>
+    private long GroupShards(WaveGroupDef g) =>
+        (g.Enemies ?? new List<WaveSpawn>())
+            .Sum(e => (long)e.Count * _data.Type(e.Type).Bounty) * (g.Elite ? 3 : 1);
+
+    private long WaveShards(WaveDef w) =>
+        (w.Groups ?? new List<WaveGroupDef>()).Sum(GroupShards);
+
+    private Rectangle WaveCardRect(int i) =>
+        new(StripX + i * (WaveCardW + CardGap) - _waveStripScroll, WaveStripY, WaveCardW, WaveCardH);
+
+    private Rectangle GroupCardRect(int i) =>
+        new(StripX + i * (GroupCardW + CardGap) - _groupStripScroll, GroupStripY, GroupCardW, GroupCardH);
+
+    private static int ClampScroll(int scroll, int count, int cardW) =>
+        Math.Clamp(scroll, 0, Math.Max(0, count * (cardW + CardGap) - CardGap - StripW));
+
+    /// <summary>Keep the selected card inside the visible strip window.</summary>
+    private static int ScrollToCard(int scroll, int index, int cardW)
+    {
+        int left = index * (cardW + CardGap);
+        if (left - scroll < 0)
+            return left;
+        if (left + cardW - scroll > StripW)
+            return left + cardW - StripW;
+        return scroll;
+    }
+
     private const int WavePanelX = 20;
     private const int WavePanelY = 64;
     private const int WavePanelW = 470;
 
-    private int WaveRowH => Ctx.Font.LineSpacing + 6;
+    private int WaveRowH => Ctx.SmallFont.LineSpacing + 6;
 
     private List<WaveDef> EditWaves()
     {
@@ -1911,6 +1947,42 @@ public class SwarmScene : Scene
             if (rect.Contains(_menuMouse))
                 _waveRow = i;
         }
+
+        // --- card strips: wheel scrolls, click selects ---
+        var waveStrip = new Rectangle(StripX, WaveStripY, StripW, WaveCardH);
+        var groupStrip = new Rectangle(StripX, GroupStripY, StripW, GroupCardH);
+        if (input.ScrollDelta != 0)
+        {
+            if (waveStrip.Contains(_menuMouse))
+                _waveStripScroll -= input.ScrollDelta / 120 * (WaveCardW + CardGap);
+            else if (groupStrip.Contains(_menuMouse))
+                _groupStripScroll -= input.ScrollDelta / 120 * (GroupCardW + CardGap);
+        }
+        if (input.MouseLeftPressed && waveStrip.Contains(_menuMouse))
+        {
+            for (int i = 0; i < waves.Count; i++)
+                if (WaveCardRect(i).Contains(_menuMouse))
+                {
+                    _waveSel = i;
+                    _groupSel = 0;
+                    _groupStripScroll = 0;
+                    return;
+                }
+        }
+        if (input.MouseLeftPressed && groupStrip.Contains(_menuMouse))
+        {
+            for (int i = 0; i < groups.Count; i++)
+                if (GroupCardRect(i).Contains(_menuMouse))
+                {
+                    _groupSel = i;
+                    return;
+                }
+        }
+        // Keyboard selection drags the strips along with it.
+        _waveStripScroll = ClampScroll(
+            ScrollToCard(_waveStripScroll, _waveSel, WaveCardW), waves.Count, WaveCardW);
+        _groupStripScroll = ClampScroll(
+            ScrollToCard(_groupStripScroll, _groupSel, GroupCardW), groups.Count, GroupCardW);
 
         if (input.Pressed(Keys.N))
         {
@@ -2014,9 +2086,118 @@ public class SwarmScene : Scene
         }
     }
 
+    /// <summary>Wave and group cards: scrollable rows of clickable tiles, each
+    /// showing what it holds and what it is worth in shards.</summary>
+    private void DrawWaveStrips(SpriteBatch sb, SpriteFont font, Texture2D pixel,
+        List<WaveDef> waves, List<WaveGroupDef> groups)
+    {
+        int lh = font.LineSpacing;
+        var clip = new Rectangle(StripX, WaveStripY, StripW, WaveCardH);
+
+        sb.DrawString(font, "WAVES  (wheel: scroll, click: select)",
+            new Vector2(StripX, WaveStripY - lh - 4), Magenta);
+        for (int i = 0; i < waves.Count; i++)
+        {
+            var r = WaveCardRect(i);
+            if (r.Left < clip.Left || r.Right > clip.Right)
+                continue;   // only whole cards, never a sliced edge
+            bool sel = i == _waveSel;
+            NeonUI.Frame(sb, pixel, r, sel ? Cyan : new Color(80, 90, 130),
+                sel ? 1.5f : 0.5f, 5, true, sel ? 3 : 2);
+            sb.DrawString(font, $"WAVE {i + 1}", new Vector2(r.X + 10, r.Y + 4), sel ? Cyan : Dim);
+            int gcount = waves[i].Groups?.Count ?? 0;
+            sb.DrawString(font, $"{gcount}g", new Vector2(r.X + 10, r.Y + 4 + lh), Faint);
+            string vs = $"{WaveShards(waves[i])}s";
+            sb.DrawString(font, vs, new Vector2(r.Right - font.MeasureString(vs).X - 10, r.Y + 4 + lh),
+                new Color(255, 200, 40));
+        }
+
+        var gclip = new Rectangle(StripX, GroupStripY, StripW, GroupCardH);
+        sb.DrawString(font, $"GROUPS IN WAVE {_waveSel + 1}",
+            new Vector2(StripX, GroupStripY - lh - 4), Magenta);
+        for (int i = 0; i < groups.Count; i++)
+        {
+            var r = GroupCardRect(i);
+            if (r.Left < gclip.Left || r.Right > gclip.Right)
+                continue;
+            var g = groups[i];
+            bool sel = i == _groupSel;
+            var tint = g.Elite ? new Color(255, 200, 40) : sel ? Magenta : new Color(80, 90, 130);
+            NeonUI.Frame(sb, pixel, r, sel ? Color.Lerp(tint, Color.White, 0.4f) : tint,
+                sel ? 1.5f : 0.5f, 5, true, sel ? 3 : 2);
+
+            sb.DrawString(font, g.Elite ? $"G{i + 1}  ELITE" : $"G{i + 1}",
+                new Vector2(r.X + 10, r.Y + 5), sel ? Cyan : Dim);
+            long gv = GroupShards(g);
+            string gvs = $"{gv}s";
+            sb.DrawString(font, gvs, new Vector2(r.Right - font.MeasureString(gvs).X - 10, r.Y + 5),
+                new Color(255, 200, 40));
+
+            // Two lines of contents, biggest stacks first.
+            var stacks = (g.Enemies ?? new List<WaveSpawn>())
+                .Where(e => e.Count > 0).OrderByDescending(e => e.Count).ToList();
+            if (stacks.Count == 0)
+            {
+                sb.DrawString(font, "empty", new Vector2(r.X + 10, r.Y + 6 + lh), Faint);
+                continue;
+            }
+            string body = string.Join(", ", stacks.Select(e => $"{e.Count} {e.Type}"));
+            int ty = r.Y + 6 + lh;
+            foreach (var lineText in WrapText(body, font, r.Width - 20, 2))
+            {
+                sb.DrawString(font, lineText, new Vector2(r.X + 10, ty), Faint);
+                ty += lh;
+            }
+        }
+
+        DrawGroupStats(sb, font, pixel, groups);
+    }
+
+    /// <summary>Spawn timing for the selected group, pinned under its card:
+    /// the group waits its delay, then releases one enemy every spawn rate,
+    /// so the last one lands at delay + (count - 1) * rate.</summary>
+    private void DrawGroupStats(SpriteBatch sb, SpriteFont font, Texture2D pixel,
+        List<WaveGroupDef> groups)
+    {
+        int lh = font.LineSpacing;
+        var g = groups[_groupSel];
+        int total = (g.Enemies ?? new List<WaveSpawn>()).Sum(e => e.Count);
+        float first = g.SpawnDelay;
+        float last = total > 0 ? first + (total - 1) * g.SpawnRate : first;
+
+        static float GroupEnd(WaveGroupDef x)
+        {
+            int c = (x.Enemies ?? new List<WaveSpawn>()).Sum(e => e.Count);
+            return c > 0 ? x.SpawnDelay + (c - 1) * x.SpawnRate : x.SpawnDelay;
+        }
+        float waveEnd = groups.Count > 0 ? groups.Max(GroupEnd) : 0f;
+
+        const int BlockW = 320;
+        int rows = 4;
+        int bx = Math.Clamp(GroupCardRect(_groupSel).X, StripX, StripX + StripW - BlockW);
+        int by = GroupStripY + GroupCardH + 12;
+        var rect = new Rectangle(bx, by, BlockW, lh * rows + 18);
+        NeonUI.Frame(sb, pixel, rect, Magenta, 0.6f, 5);
+
+        void Stat(int i, string label, string value, Color color)
+        {
+            int y = by + 8 + i * lh;
+            sb.DrawString(font, label, new Vector2(bx + 12, y), Faint);
+            sb.DrawString(font, value,
+                new Vector2(rect.Right - font.MeasureString(value).X - 12, y), color);
+        }
+
+        Stat(0, "spawns", total > 0 ? $"{total} enemies" : "empty",
+            total > 0 ? Lime : Faint);
+        Stat(1, "first spawn at", $"{first:0.0}s", Dim);
+        Stat(2, "last spawn at", total > 0 ? $"{last:0.0}s" : "-",
+            total > 0 ? new Color(255, 200, 40) : Faint);
+        Stat(3, "wave fully spawned", $"{waveEnd:0.0}s", Cyan);
+    }
+
     private void DrawWaveEditorUI(SpriteBatch sb)
     {
-        var font = Ctx.Font;
+        var font = Ctx.SmallFont;
         var pixel = Ctx.Pixel;
         int lh = font.LineSpacing;
         var waves = EditWaves();
@@ -2061,11 +2242,8 @@ public class SwarmScene : Scene
         int fy = WavePanelY + 36 + rowCount * WaveRowH + 6;
 
         // Difficulty gauge: bounty value of the group / wave, in essence terms.
-        long GroupValue(WaveGroupDef g) =>
-            (g.Enemies ?? new List<WaveSpawn>()).Sum(e => (long)e.Count * _data.Type(e.Type).Bounty) *
-            (g.Elite ? 3 : 1);
-        long groupVal = GroupValue(group);
-        long waveVal = groups.Sum(GroupValue);
+        long groupVal = GroupShards(group);
+        long waveVal = groups.Sum(GroupShards);
         float divisor = Skills.EssenceDivisor(_save);
         sb.DrawString(font,
             $"group value ~{groupVal / divisor:0.0} essence ({groupVal} shards)   " +
@@ -2073,14 +2251,16 @@ public class SwarmScene : Scene
             new Vector2(WavePanelX + 14, fy), new Color(255, 200, 40));
         fy += lh;
 
-        sb.DrawString(font, "dial: click = add   click marker = remove   drag = move",
+        // Hints stay inside the panel width.
+        sb.DrawString(font, "dial: click = add / remove   drag = move",
             new Vector2(WavePanelX + 14, fy), Faint);
-        sb.DrawString(font, "arrows: adjust (ctrl/shift: x10, hold: turbo)   dial snap: 22.5",
+        sb.DrawString(font, "arrows: adjust (shift x10, hold: turbo)",
             new Vector2(WavePanelX + 14, fy + lh), Faint);
-        sb.DrawString(font, "N/X: wave + -   G/H: group + -   tab/esc: close",
+        sb.DrawString(font, "N/X: wave +-   G/H: group +-   tab/esc: close",
             new Vector2(WavePanelX + 14, fy + lh * 2), Faint);
 
         DrawDial(sb, dirs, group.Spread);
+        DrawWaveStrips(sb, font, pixel, waves, groups);
     }
 
     /// <summary>Mouse position in world space relative to the base, snapped to the grid.</summary>
@@ -2367,7 +2547,7 @@ public class SwarmScene : Scene
         : new[] { ("NEW RUN", "enter"), ("SKILL TREE", "U"), ("QUIT TO MENU", "esc") };
 
     private Rectangle DeathRowRect(int i) =>
-        new(Ctx.Width / 2 - 130, 260 + Ctx.Font.LineSpacing * 8 + i * 44, 260, 36);
+        new(Ctx.Width / 2 - 130, 418 + i * 50, 260, 38);
 
     private Vector2 ScreenToWorld(Vector2 screen) =>
         screen + (_buildMode ? _buildCamera : _cameraPos) - new Vector2(Ctx.Width / 2f, Ctx.Height / 2f);
@@ -3642,14 +3822,39 @@ public class SwarmScene : Scene
         _debugTowers || TowerDefs.Any(d => Skills.TowerUnlocked(_save, d.UnlockKey));
 
     private List<TowerDef> UnlockedTowers() =>
-        TowerDefs.Where(d => TowerCap(d) > 0).ToList();
+        // --build all: show the whole roster so the bar layout can be checked.
+        _debugAllTowers ? TowerDefs.ToList() : TowerDefs.Where(d => TowerCap(d) > 0).ToList();
 
-    private const int BuildBarH = 74;
+    private bool _debugAllTowers;
+
+    /// <summary>Harness: pretend every tower is unlocked (build bar layout).</summary>
+    public void DebugAllTowers() => _debugAllTowers = true;
+
+    private const int BuildSlotW = 200, BuildSlotH = 88, BuildSlotGap = 10;
+
+    /// <summary>Slots that fit across the screen; the bar wraps past that so a
+    /// full roster never runs off the edge.</summary>
+    private int BuildPerRow =>
+        Math.Max(1, (Ctx.Width - 30 + BuildSlotGap) / (BuildSlotW + BuildSlotGap));
+
+    private int BuildRowCount(int count) =>
+        Math.Max(1, (count + BuildPerRow - 1) / BuildPerRow);
+
+    /// <summary>Total height the bar occupies, for mouse hit testing.</summary>
+    private int BuildBarHeight(int count) =>
+        BuildRowCount(count) * (BuildSlotH + BuildSlotGap) - BuildSlotGap;
 
     private Rectangle BuildBarSlot(int i, int count)
     {
-        int total = count * 178 - 10;
-        return new Rectangle((Ctx.Width - total) / 2 + i * 178, Ctx.Height - BuildBarH - 8, 168, BuildBarH);
+        int perRow = BuildPerRow;
+        int rows = BuildRowCount(count);
+        int row = i / perRow;
+        int col = i % perRow;
+        int inRow = Math.Min(perRow, count - row * perRow);   // last row centres
+        int total = inRow * BuildSlotW + (inRow - 1) * BuildSlotGap;
+        int x = (Ctx.Width - total) / 2 + col * (BuildSlotW + BuildSlotGap);
+        int y = Ctx.Height - 8 - (rows - row) * (BuildSlotH + BuildSlotGap) + BuildSlotGap;
+        return new Rectangle(x, y, BuildSlotW, BuildSlotH);
     }
 
     private void UpdateBuildMode(float dt, InputHelper input)
@@ -3733,7 +3938,7 @@ public class SwarmScene : Scene
 
         // Clicks on the bottom bar select a tower.
         var unlocked = UnlockedTowers();
-        if (_menuMouse.Y >= Ctx.Height - BuildBarH - 12)
+        if (_menuMouse.Y >= Ctx.Height - BuildBarHeight(unlocked.Count) - 12)
         {
             for (int i = 0; i < unlocked.Count; i++)
             {
@@ -6197,6 +6402,48 @@ public class SwarmScene : Scene
 
     // ------------------------------------------------------------------- UI
 
+    /// <summary>Greedy word wrap to at most maxLines; the final line is
+    /// clipped with an ellipsis rather than running past the width.</summary>
+    private static List<string> WrapText(string text, SpriteFont font, float width, int maxLines)
+    {
+        var lines = new List<string>();
+        string line = "";
+        bool dropped = false;
+        var words = (text ?? "").Split(' ');
+        for (int i = 0; i < words.Length; i++)
+        {
+            string next = line.Length == 0 ? words[i] : line + " " + words[i];
+            if (font.MeasureString(next).X <= width || line.Length == 0)
+            {
+                line = next;
+                continue;
+            }
+            lines.Add(line);
+            if (lines.Count == maxLines)
+            {
+                // Out of lines with words still to place.
+                line = "";
+                dropped = true;
+                break;
+            }
+            line = words[i];
+        }
+        if (line.Length > 0 && lines.Count < maxLines)
+            lines.Add(line);
+        else if (line.Length > 0)
+            dropped = true;
+
+        // Anything cut short says so, and the mark itself has to fit.
+        if (lines.Count > 0 && (dropped || font.MeasureString(lines[^1]).X > width))
+        {
+            string last = lines[^1];
+            while (last.Length > 1 && font.MeasureString(last + "...").X > width)
+                last = last[..^1];
+            lines[^1] = last + "...";
+        }
+        return lines;
+    }
+
     private void CenterText(SpriteBatch sb, string text, int y, Color color, float scale = 1f)
     {
         var size = Ctx.Font.MeasureString(text) * scale;
@@ -6351,20 +6598,27 @@ public class SwarmScene : Scene
 
     private void DrawEditorUI(SpriteBatch sb)
     {
-        int lh = Ctx.Font.LineSpacing;
+        // Editor chrome uses the compact face: lots of dense status text.
+        var font = Ctx.SmallFont;
+        int lh = font.LineSpacing;
         var level = _editEntry.Level;
         int walls = (level.Obstacles?.Count ?? 0) + (level.Polygons?.Count ?? 0);
-        sb.DrawString(Ctx.Font, $"LEVEL EDITOR - {level.Name}", new Vector2(12, 10), Magenta);
+        sb.DrawString(font, $"LEVEL EDITOR - {level.Name}", new Vector2(12, 10), Magenta);
         string mirror = _mirrorX && _mirrorY ? "XY" : _mirrorX ? "X" : _mirrorY ? "Y" : "off";
-        sb.DrawString(Ctx.Font, $"walls {walls}   size {(int)(_editHalf * 2)}px   field {level.ArenaRadius:0}   mirror {mirror}   " +
+        sb.DrawString(font, $"walls {walls}   size {(int)(_editHalf * 2)}px   field {level.ArenaRadius:0}   mirror {mirror}   " +
             $"boss bars {(level.HideBossBars ? "OFF" : "on")}   tool: {_tool}",
-            new Vector2(12, 10 + lh), Dim);
+            new Vector2(12, 12 + lh), Dim);
 
-        // Tool bar.
+        // Tool bar: laid out by measured width, so no entry collides with the
+        // next whatever the font's advance widths are.
         string[] tools = { "1 square", "2 circle", "3 triangle", "4 hexagon", "5 vertex", "6 spawn" };
+        float tx = 12;
         for (int i = 0; i < tools.Length; i++)
-            sb.DrawString(Ctx.Font, tools[i], new Vector2(12 + i * 122, 10 + lh * 2),
+        {
+            sb.DrawString(font, tools[i], new Vector2(tx, 16 + lh * 2),
                 (int)_tool == i ? Cyan : Faint);
+            tx += font.MeasureString(tools[i]).X + 22;
+        }
 
         string hint = _tool switch
         {
@@ -6374,22 +6628,24 @@ public class SwarmScene : Scene
             EditorTool.Vertex => "LMB: place vertices (3+ make a wall)   RMB: delete wall under cursor",
             _ => "LMB: place   RMB: remove   wheel: size   +/-: field size   WASD/MMB: pan",
         };
-        sb.DrawString(Ctx.Font, hint, new Vector2(12, Ctx.Height - lh * 2 - 14), Faint);
-        sb.DrawString(Ctx.Font, "X/Y: mirror   B: boss bars   ctrl+S / F5: save   esc: back (unsaved changes are lost)",
-            new Vector2(12, Ctx.Height - lh - 10), Faint);
+        if (!_waveEditOpen)
+        {
+            sb.DrawString(font, hint, new Vector2(12, Ctx.Height - lh * 2 - 22), Faint);
+            sb.DrawString(font, "X/Y: mirror   B: boss bars   ctrl+S / F5: save   esc: back (unsaved changes are lost)",
+                new Vector2(12, Ctx.Height - lh - 16), Faint);
+        }
         if (_editorFlashTime > 0f)
-            sb.DrawString(Ctx.Font, _editorFlash, new Vector2(12, 10 + lh * 3 + 4), Lime);
+            sb.DrawString(font, _editorFlash, new Vector2(12, 22 + lh * 3), Lime);
 
         // WAVES button (toggles the wave panel).
         var wb = WavesButtonRect;
-        sb.Draw(Ctx.Pixel, wb, Color.FromNonPremultiplied(8, 4, 20, 240));
-        var wbBorder = _waveEditOpen || wb.Contains(_menuMouse) ? Cyan : new Color(90, 100, 150);
-        sb.Draw(Ctx.Pixel, new Rectangle(wb.X, wb.Y, wb.Width, 1), wbBorder);
-        sb.Draw(Ctx.Pixel, new Rectangle(wb.X, wb.Bottom - 1, wb.Width, 1), wbBorder);
-        sb.Draw(Ctx.Pixel, new Rectangle(wb.X, wb.Y, 1, wb.Height), wbBorder);
-        sb.Draw(Ctx.Pixel, new Rectangle(wb.Right - 1, wb.Y, 1, wb.Height), wbBorder);
         int waveCount = level.Waves?.Count ?? 0;
-        sb.DrawString(Ctx.Font, $"WAVES ({waveCount})", new Vector2(wb.X + 12, wb.Y + 4),
+        string wlabel = $"WAVES ({waveCount})";
+        NeonUI.Frame(sb, Ctx.Pixel, wb,
+            _waveEditOpen || wb.Contains(_menuMouse) ? Cyan : new Color(90, 100, 150), 0.8f, 5);
+        Vector2 wls = font.MeasureString(wlabel);
+        sb.DrawString(font, wlabel,
+            new Vector2(wb.X + (wb.Width - wls.X) / 2f, wb.Y + (wb.Height - wls.Y) / 2f),
             _waveEditOpen ? Cyan : Dim);
 
         if (_waveEditOpen)
@@ -6417,7 +6673,8 @@ public class SwarmScene : Scene
 
         // Top-left status chips: wave progress, lives, shards, cores. Hidden
         // under the tree menus, whose own header sits in the same corner.
-        if (!_menu.IsOpen && !_ascMenu.IsOpen)
+        if (!_menu.IsOpen && !_ascMenu.IsOpen && !_cardEditor.IsOpen &&
+            !_balanceEditor.IsOpen && !_cardTestOpen)
         {
             int totalWaves = _level?.Waves?.Count ?? 0;
             int cx = 14, cy = 10, ch = 30;
@@ -6550,13 +6807,15 @@ public class SwarmScene : Scene
         if (_dead && !_menu.IsOpen && !_ascMenu.IsOpen)
         {
             sb.Draw(pixel, new Rectangle(0, 0, Ctx.Width, Ctx.Height), Color.FromNonPremultiplied(0, 0, 0, 120));
-            CenterTitle(sb, _deathReason, 244, new Color(255, 60, 90), 0.9f);
+            CenterTitle(sb, _deathReason, 226, new Color(255, 60, 90), 0.9f);
+            // Roomy leading: each line is its own beat, not a paragraph.
+            int statY = 306, statStep = lh + 16;
             if (!_ascensionPending)
             {
                 CenterText(sb, $"reached wave {_waveIndex + 1}   kills {_kills}   shards +{_runShards}",
-                    260 + lh * 3, new Color(190, 210, 255));
+                    statY, new Color(190, 210, 255));
                 CenterText(sb, $"best {(int)(_save.BestTime / 60)}:{(int)_save.BestTime % 60:00}   total kills {_save.TotalKills}",
-                    260 + lh * 4, Dim);
+                    statY + statStep, Dim);
             }
             if (_ascensionPending)
             {
@@ -6568,7 +6827,7 @@ public class SwarmScene : Scene
             else
             {
                 CenterText(sb, $"lives left: {MaxLives - _save.LivesLost}/{MaxLives} - at zero your shards reset",
-                    260 + lh * 5 + 6, new Color(255, 170, 60));
+                    statY + statStep * 2 + 10, new Color(255, 170, 60));
                 var rows = DeathRowsNow;
                 for (int i = 0; i < rows.Length; i++)
                     DrawMenuRow(sb, DeathRowRect(i), rows[i].Label, rows[i].Hint);
@@ -6699,7 +6958,7 @@ public class SwarmScene : Scene
     private void DrawStartButton(SpriteBatch sb)
     {
         var rect = StartButtonRect;
-        NeonUI.Button(sb, Ctx.Font, Ctx.Pixel, rect, $"START WAVE {_waveIndex + 2}",
+        NeonUI.Button(sb, Ctx.Font, Ctx.Pixel, rect, "START",
             NeonPalette.Cyan, rect.Contains(_menuMouse));
     }
 
@@ -6790,7 +7049,7 @@ public class SwarmScene : Scene
         var pixel = Ctx.Pixel;
         int lh = font.LineSpacing;
 
-        CenterTitle(sb, "BUILD MODE", 30, Magenta, 0.7f);
+        CenterTitle(sb, "BUILD MODE", 78, Magenta, 0.7f);
         string hint = _aimingTower != null
             ? $"aiming {_aimingTower.Def.Name}   click: set marker   RMB: cancel"
             : _aimingFacing
@@ -6798,7 +7057,7 @@ public class SwarmScene : Scene
                 : _placing != null
                     ? $"placing {_placing.Name}   LMB: place   RMB: deselect"
                     : "bar: build   LMB turret: re-aim   RMB turret: remove   B/esc: resume";
-        CenterText(sb, hint, 44 + lh + 10, Faint);
+        CenterText(sb, hint, 122, Faint);
 
         var unlocked = UnlockedTowers();
         for (int i = 0; i < unlocked.Count; i++)
@@ -6813,10 +7072,25 @@ public class SwarmScene : Scene
             NeonUI.Frame(sb, pixel, rect, sel ? Color.White : towerColor,
                 sel ? 1.8f : 0.9f, 6, true, sel ? 3 : 2);
 
-            sb.DrawString(font, def.Name, new Vector2(rect.X + 8, rect.Y + 5),
-                sel ? Color.White : new Color(def.Color.R, def.Color.G, def.Color.B));
-            sb.DrawString(font, def.Desc, new Vector2(rect.X + 8, rect.Y + 5 + lh), Faint);
-            sb.DrawString(font, $"{placed}/{cap} placed", new Vector2(rect.X + 8, rect.Y + 5 + lh * 2),
+            // Everything is measured against the slot: the name shrinks to fit
+            // one line, the description wraps to two, nothing leaves the box.
+            var small = Ctx.SmallFont;
+            int slh = small.LineSpacing;
+            int inner = rect.Width - 20;
+
+            float nw = font.MeasureString(def.Name).X;
+            float nscale = MathHelper.Clamp(inner / MathF.Max(nw, 1f), 0.7f, 1f);
+            sb.DrawString(font, def.Name, new Vector2(rect.X + 10, rect.Y + 6),
+                sel ? Color.White : towerColor, 0f, Vector2.Zero, nscale, SpriteEffects.None, 0f);
+
+            int dy = rect.Y + 8 + lh;
+            foreach (var dline in WrapText(def.Desc, small, inner, 2))
+            {
+                sb.DrawString(small, dline, new Vector2(rect.X + 10, dy), Faint);
+                dy += slh;
+            }
+            sb.DrawString(small, $"{placed}/{cap} placed",
+                new Vector2(rect.X + 10, rect.Bottom - slh - 6),
                 placed < cap ? Lime : Faint);
         }
     }

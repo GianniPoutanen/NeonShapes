@@ -45,6 +45,8 @@ public class SceneContext
     /// punctuation (they all map to one placeholder glyph), and this game is
     /// made of numbers, so it stays on the mono face.</summary>
     public SpriteFont Font;
+    /// <summary>Compact body face for dense editor and panel text.</summary>
+    public SpriteFont SmallFont;
     /// <summary>Neon Future at display size, for glowing screen titles.</summary>
     public SpriteFont TitleFont;
     /// <summary>Neon Future at button size, for sign lettering.</summary>

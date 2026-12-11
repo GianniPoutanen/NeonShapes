@@ -116,7 +116,7 @@
       "Groups": [
         {
           "SpawnDelay": 3,
-          "SpawnRate": 1.4999995,
+          "SpawnRate": 1.999999,
           "Directions": [
             90
           ],
@@ -135,7 +135,7 @@
       "Groups": [
         {
           "SpawnDelay": 3,
-          "SpawnRate": 1,
+          "SpawnRate": 1.7499993,
           "Directions": [
             90
           ],
@@ -154,7 +154,26 @@
       "Groups": [
         {
           "SpawnDelay": 3,
-          "SpawnRate": 1,
+          "SpawnRate": 1.4999995,
+          "Directions": [
+            90
+          ],
+          "Spread": 60,
+          "Elite": false,
+          "Enemies": [
+            {
+              "Type": "grunt",
+              "Count": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Groups": [
+        {
+          "SpawnDelay": 3,
+          "SpawnRate": 1.999999,
           "Directions": [
             90
           ],
@@ -163,7 +182,7 @@
           "Enemies": [
             {
               "Type": "grunt",
-              "Count": 5
+              "Count": 10
             }
           ]
         }
@@ -182,7 +201,7 @@
           "Enemies": [
             {
               "Type": "grunt",
-              "Count": 14
+              "Count": 20
             }
           ]
         },
@@ -197,7 +216,7 @@
           "Enemies": [
             {
               "Type": "grunt",
-              "Count": 14
+              "Count": 20
             }
           ]
         }

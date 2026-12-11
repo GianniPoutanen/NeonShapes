@@ -4,7 +4,7 @@
     "Name": "Sharper Bolts",
     "Desc": "\u002B0.5 damage",
     "Rarity": "common",
-    "Enabled": false,
+    "Enabled": true,
     "OneTime": false,
     "Effects": {
       "damage": 0.5
@@ -107,12 +107,12 @@
   {
     "Id": "dmg2",
     "Name": "Power Bolts",
-    "Desc": "\u002B1.25 damage",
+    "Desc": "\u002B1 damage",
     "Rarity": "rare",
     "Enabled": true,
     "OneTime": false,
     "Effects": {
-      "damage": 1.25
+      "damage": 1
     },
     "Tower": null,
     "UnlockKey": null,
@@ -806,7 +806,7 @@
     "Name": "Lead Boots",
     "Desc": "\u002B35% damage, -40% move speed",
     "Rarity": "common",
-    "Enabled": true,
+    "Enabled": false,
     "OneTime": false,
     "Effects": {
       "damageMult": 0.35,
@@ -822,7 +822,7 @@
     "Name": "Featherweight",
     "Desc": "\u002B25% move speed, -20% max hp",
     "Rarity": "common",
-    "Enabled": true,
+    "Enabled": false,
     "OneTime": false,
     "Effects": {
       "moveSpeedMult": 0.25,
@@ -968,7 +968,7 @@
     "Name": "Executioner\u0027s Round",
     "Desc": "\u002B250% dmg below 25% hp, -10% otherwise",
     "Rarity": "epic",
-    "Enabled": true,
+    "Enabled": false,
     "OneTime": true,
     "Effects": {
       "cullRound": 1
@@ -1025,13 +1025,48 @@
   },
   {
     "Id": "card1",
-    "Name": "New bullet speed",
-    "Desc": "\u002B20% bullet speed",
+    "Name": "Charged Clip",
+    "Desc": "\u002B20% bullet speed, -40% bolt range, \u002B20% fire rate",
     "Rarity": "common",
     "Enabled": true,
     "OneTime": false,
     "Effects": {
-      "bulletSpeedMult": 0.2
+      "bulletSpeedMult": 0.2,
+      "bulletRangeMult": -0.4,
+      "fireRateMult": 0.2
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "card2",
+    "Name": "Split Bullets",
+    "Desc": "\u002B1 bolt per shot, -40% damage",
+    "Rarity": "common",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "bulletCount": 1,
+      "damageMult": -0.4
+    },
+    "Tower": null,
+    "UnlockKey": null,
+    "Pool": null,
+    "RequiresPerk": null
+  },
+  {
+    "Id": "card3",
+    "Name": "Lighter Bullets",
+    "Desc": "\u002B50% fire rate, -25% damage, \u002B30% bullet spread",
+    "Rarity": "common",
+    "Enabled": true,
+    "OneTime": false,
+    "Effects": {
+      "fireRateMult": 0.5,
+      "damageMult": -0.25,
+      "accuracy": -0.3
     },
     "Tower": null,
     "UnlockKey": null,
